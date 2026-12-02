@@ -140,3 +140,18 @@ test('GET /register is a 404 and the return link opens a fresh form', async () =
   assert.match(html, /name="fullName"[^>]*value=""/);
   assert.equal(response.headers.get('x-powered-by'), null);
 });
+
+test('registration, confirmation, validation, and error pages share one minimal footer', async () => {
+  const responses = await Promise.all([
+    fetch(baseUrl),
+    submit(validStudent),
+    submit({}),
+    fetch(`${baseUrl}/missing`),
+    submit({ ...validStudent, fullName: 'a'.repeat(11000) })
+  ]);
+  for (const response of responses) {
+    const html = await response.text();
+    const footers = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/g);
+    assert.deepEqual(footers, ['<footer class="page-footer">Student Registration System</footer>']);
+  }
+});
