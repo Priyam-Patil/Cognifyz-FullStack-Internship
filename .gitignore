@@ -22,6 +22,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Include only the completed Task 01 project in this revision.
+# Include only completed internship projects (Tasks 01 and 02).
 /Task-*/
 !/Task-01-Basic-Server-Interaction/
+!/Task-02-Form-Validation/

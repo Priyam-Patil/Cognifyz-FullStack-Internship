@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A demo event registration system for Cognifyz Task 2.">
+  <title><%= title %> · Gather</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+<div class="container header-inner">
+    <a class="brand" href="/" aria-label="Gather home">
+<span class="brand-mark" aria-hidden="true">g.</span> gather<span class="brand-dot">.</span>
+</a>
+    <nav aria-label="Main navigation">
+      <a href="/" <%- activePage === 'register' ? 'aria-current="page"' : '' %>>Register</a>
+      <a href="/participants" <%- activePage === 'participants' ? 'aria-current="page"' : '' %>>Participants</a>
+    </nav>
+    <span class="header-tag">COGNIFYZ · TASK 02</span>
+  </div>
+</header>
