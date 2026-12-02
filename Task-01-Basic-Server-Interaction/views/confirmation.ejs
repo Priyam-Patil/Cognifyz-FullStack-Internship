@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<section class="content confirmation" aria-labelledby="confirmation-title">
+  <div class="success-icon" aria-hidden="true">✓</div>
+  <div class="section-label">YOU’RE ALL SET</div>
+  <h2 id="confirmation-title">Registration received.</h2>
+  <p class="intro">Thank you, <%= student.fullName %>. Here are the details you submitted.</p>
+  <div class="card">
+    <div class="card-heading"><div><h3>Registration details</h3><p>A quick look at your next step.</p></div><span class="success-tag">Received</span></div>
+    <dl class="details">
+      <div><dt>Full name</dt><dd><%= student.fullName %></dd></div>
+      <div><dt>Email address</dt><dd><%= student.email %></dd></div>
+      <div><dt>Phone number</dt><dd><%= student.phone %></dd></div>
+      <div><dt>Selected course</dt><dd><%= student.course %></dd></div>
+    </dl>
+    <div class="confirmation-note">This is a learning demo. Your details have not been stored, and no email has been sent.</div>
+    <a class="button" href="/">Back to registration</a>
+  </div>
+</section>
+<%- include('partials/footer') %>

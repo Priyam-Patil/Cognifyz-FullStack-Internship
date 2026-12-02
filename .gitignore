@@ -1,0 +1,27 @@
+# Dependencies and generated output
+node_modules/
+coverage/
+dist/
+build/
+.npm/
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Include only the completed Task 01 project in this revision.
+/Task-*/
+!/Task-01-Basic-Server-Interaction/
