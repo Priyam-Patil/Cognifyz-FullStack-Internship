@@ -3,6 +3,8 @@
 // Content is inspiration only: no booking, payment, or invented travel services.
 const guides = {
   bali: {
+    image: "assets/images/bali.jpg",
+    imageAlt: "Balinese temple beside a lake in warm morning light",
     title: "A slower side of Bali",
     description:
       "Let greenery, craft, and everyday rituals shape your inspiration for an island escape.",
@@ -13,6 +15,8 @@ const guides = {
     ],
   },
   alps: {
+    image: "assets/images/dolomites.jpg",
+    imageAlt: "Wooden boat on a clear alpine lake beneath mountain peaks",
     title: "An Italian alpine escape",
     description:
       "Think reflective lakes, village walks, and time outdoors in the Italian Alps.",
@@ -23,6 +27,8 @@ const guides = {
     ],
   },
   kyoto: {
+    image: "assets/images/kyoto.jpg",
+    imageAlt: "Traditional Kyoto street leading toward a pagoda at dusk",
     title: "Find your rhythm in Kyoto",
     description:
       "Build your inspiration around gardens, traditional streets, and small moments of discovery.",
@@ -33,6 +39,8 @@ const guides = {
     ],
   },
   adventure: {
+    image: "assets/images/hiking.jpg",
+    imageAlt: "Hikers following a trail through a mountain valley",
     title: "Start with a little adventure",
     description:
       "Adventure can begin with a new walking route, an unfamiliar landscape, or simply a different pace.",
@@ -65,6 +73,9 @@ guideModal.addEventListener("show.bs.modal", (event) => {
   if (!guide) return;
   document.getElementById("guideTitle").textContent = guide.title;
   document.getElementById("guideDescription").textContent = guide.description;
+  const guideImage = document.getElementById("guideImage");
+  guideImage.src = guide.image;
+  guideImage.alt = guide.imageAlt;
   const list = document.getElementById("guideIdeas");
   list.replaceChildren(
     ...guide.ideas.map((idea) => {
@@ -125,3 +136,29 @@ function configureReveals() {
 }
 configureReveals();
 motionPreference.addEventListener("change", configureReveals);
+
+// Reflect the section in view without running work on every scroll event.
+const sectionLinks = navigation.querySelectorAll(".nav-link");
+function setCurrentSection(sectionId) {
+  sectionLinks.forEach((link) => {
+    if (link.hash === `#${sectionId}`)
+      link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+sectionLinks.forEach((link) => {
+  link.addEventListener("click", () => setCurrentSection(link.hash.slice(1)));
+});
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setCurrentSection(entry.target.id);
+      });
+    },
+    { rootMargin: "-15% 0px -55% 0px" },
+  );
+  document
+    .querySelectorAll("main section[id]")
+    .forEach((section) => sectionObserver.observe(section));
+}

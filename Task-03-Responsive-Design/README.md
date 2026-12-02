@@ -2,9 +2,9 @@
 
 **Cognifyz Technologies · Full Stack Development Internship · Level 2 · Task 3**
 
-A responsive travel inspiration website built with HTML5, CSS3, Bootstrap 5.3.8, and vanilla JavaScript. Deep teal, warm white, soft orange, editorial serif headings, and large photographs give the fictional brand a consistent visual identity.
+A responsive travel inspiration website built with HTML5, CSS3, Bootstrap 5.3.8, and vanilla JavaScript. A light coastal palette, ocean-teal controls, warm accents, editorial serif headings, and local travel photography give the fictional brand a consistent visual identity.
 
-This is a frontend portfolio concept. Reviews are fictional and labeled on the page. The destination panels offer inspiration; there are no reservations, payments, accounts, forms, databases, or backend services. Generic social-platform links have been removed because this concept has no brand profiles.
+This is a frontend portfolio concept. Reviews are fictional and labeled on the page. The destination panels offer inspiration; there are no reservations, payments, accounts, forms, databases, or backend services. The footer contains only the brand and four working section links.
 
 ## Run locally
 
@@ -50,7 +50,8 @@ Task-03-Responsive-Design/
         ├── 1024px.png
         ├── 768px.png
         ├── 390px.png
-        └── 320px.png
+        ├── 320px.png
+        └── guide-390px.png
 ```
 
 `.local/` contains ignored development-only tools and intermediate captures. It is not part of the website and is not needed to run it.
@@ -61,24 +62,38 @@ Task-03-Responsive-Design/
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.html`                   | Semantic page structure, all nine requested sections, reusable SVG icon symbols, Bootstrap navigation, and a reusable inspiration dialog.                                         |
 | `assets/css/style.css`         | Brand tokens, typography, hero, cards, CSS Grid mosaic, hover effects, keyframes, reveal states, media queries, and reduced-motion rules. Loaded after Bootstrap to customize it. |
-| `assets/js/main.js`            | Destination inspiration data, dialog content, keyboard boundary handling, mobile menu closing, and IntersectionObserver reveals.                                                  |
+| `assets/js/main.js`            | Destination inspiration data, dialog content, keyboard boundary handling, mobile menu closing, IntersectionObserver reveals, guide imagery, and active navigation states.         |
 | `assets/images/`               | Local photographs plus an original vector favicon. Explicit image sizes reserve space; lower-page photos load lazily.                                                             |
 | `assets/vendor/bootstrap/`     | Unmodified Bootstrap 5.3.8 CSS and JavaScript bundle, with its MIT license.                                                                                                       |
 | `.gitignore`                   | Excludes temporary tools, editor settings, logs, and operating system files.                                                                                                      |
 | `docs/implementation-guide.md` | Explanation, rebuild sequence, and presentation guide.                                                                                                                            |
 | `docs/testing-results.md`      | Actual browser checks and their scope. Screenshots record the five tested layouts.                                                                                                |
 
-## Footer refinement
+## Coastal design system
 
-The copyright line and its unused year script have been removed. Remaining footer content keeps its existing responsive layout. Generic social-platform homepage links were removed because no Wanderly profiles exist. All internal navigation, CTAs, guide triggers, modal close methods, and local assets were rechecked at all five widths; see the testing report for results.
+| Token                           | Color                 |
+| ------------------------------- | --------------------- |
+| Main background                 | `#FAFAF7`             |
+| Cards                           | `#FFFFFF`             |
+| Ocean teal / button hover       | `#0F766E` / `#115E59` |
+| Soft aqua                       | `#E6F5F2`             |
+| Sunset accent / peach highlight | `#EA580C` / `#FDF0E7` |
+| Headings / secondary text       | `#183B3B` / `#64748B` |
+| Borders                         | `#E2E8E4`             |
+
+`#526477` provides a darker secondary-text variant on tinted backgrounds. Shared radius, spacing, typography, easing, and shadow tokens keep components consistent. System sans-serif body text pairs with Georgia headings, so no font service is required.
+
+Destination cards use inset photographs, rounded corners, a light border, and restrained shadows. The experience mosaic retains its Grid layout with aqua and peach surfaces. The About image keeps its editorial arch. Guide dialogs include destination photography in a scrollable body, with fixed close controls on small screens.
+
+The compact footer contains **Wanderly** and **Explore · Destinations · Experiences · About**. All links point to existing sections. Copyright years, slogans, technology credits, and placeholder social links are absent. Image attribution and licenses remain in this document.
 
 ## Features
 
-- Sticky branded navigation with Bootstrap hamburger collapse below 992px.
-- Photographic hero with fluid heading sizes and a functional section CTA.
-- Three responsive destination cards with useful Bootstrap inspiration dialogs.
+- Sticky branded navigation with Bootstrap hamburger collapse below 992px and section-aware active states.
+- Photographic hero with fluid heading sizes, readable image overlay, and primary and secondary section CTAs.
+- Three responsive destination cards with image-led Bootstrap inspiration dialogs.
 - Mountain, beach, cultural, and adventure experiences in a custom CSS Grid mosaic.
-- Four illustrated brand principles, an image-and-text story, labeled fictional reviews, a final CTA, and a complete footer.
+- Four illustrated brand principles, an image-and-text story, labeled fictional reviews, a light aqua CTA, and a minimal navigation footer.
 - Smooth anchor scrolling, button transitions, gentle image zoom, entrance keyframes, and one-time scroll reveals.
 - Skip link, semantic landmarks, descriptive image alt text, visible keyboard focus, labeled controls, and dialog keyboard support.
 - OS reduced-motion support, including changes made while the page is open.
@@ -100,7 +115,7 @@ The project follows Bootstrap's documented [grid](https://getbootstrap.com/docs/
 
 ## Advanced CSS
 
-- **Custom properties:** `:root` shares colors, font stacks, section spacing, and border radius across the page.
+- **Custom properties:** `:root` shares colors, font stacks, spacing, radii, easing, and shadow levels across the page.
 - **Flexbox:** navigation, section headings, metadata, review attribution, and footer alignment.
 - **CSS Grid:** a three-column experience mosaic becomes two columns on tablet and one on phones.
 - **Fluid sizing:** `clamp()` scales headings and section spacing between sensible limits.
@@ -119,7 +134,7 @@ The project follows Bootstrap's documented [grid](https://getbootstrap.com/docs/
 | Advanced CSS, transitions, and animations  | Tokens, Flexbox, CSS Grid, fluid type, hover states, zoom, keyframes, scroll reveals, breakpoints, reduced-motion support. |
 | Bootstrap 5 for a consistent responsive UI | Actual Bootstrap grids, responsive utilities, navbar/collapse, buttons, and modal, customized using external CSS.          |
 
-All three mandatory Task 3 implementation requirements are addressed. Only Task 3 is implemented. See the testing report for verification scope; internship acceptance remains with the evaluator.
+All three mandatory Task 3 requirements remain satisfied. This folder contains only Task 3; see the testing report for the verification scope.
 
 ## Image attribution and licenses
 
@@ -137,3 +152,7 @@ Photographs were downloaded from **Unsplash** on **2 December 2026** and stored 
 Images were requested at widths of 900–2200 pixels with compression and are cropped responsively with CSS. Experience images illustrate a mood; they do not represent a guided tour or booked itinerary. The hiking photo is not claimed to depict the Italian Alps.
 
 Bootstrap 5.3.8: [official project](https://getbootstrap.com/) · [MIT license](assets/vendor/bootstrap/LICENSE). Its distributed license header is retained. Logo, favicon, and inline SVG icons were drawn for this project. System fonts require no remote download.
+
+## Development disclosure
+
+AI assistance supported design, implementation, documentation, and browser-test scripts. This project is an assisted learning exercise; no claim of independent authorship is made.

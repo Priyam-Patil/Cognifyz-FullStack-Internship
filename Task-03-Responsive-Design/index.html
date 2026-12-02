@@ -7,7 +7,7 @@
       name="description"
       content="Wanderly — a little curiosity, a world of possibility. Discover beautiful destinations and thoughtful travel inspiration."
     />
-    <meta name="theme-color" content="#103f3b" />
+    <meta name="theme-color" content="#0F766E" />
     <title>Wanderly — Go somewhere that stays with you.</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="preload" as="image" href="assets/images/hero-mountains.jpg" />
@@ -127,10 +127,14 @@
             />
             A story you’ll tell for years. Your next chapter starts here.
           </p>
-          <a class="btn btn-peach" href="#destinations"
-            >Explore destinations
-            <svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg
-          ></a>
+          <div class="hero-actions">
+            <a class="btn btn-teal" href="#destinations"
+              >Explore destinations
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-compass" /></svg
+            ></a>
+            <a class="btn btn-outline" href="#about">Our travel philosophy</a>
+          </div>
           <div class="hero-note">
             <span class="small-line"></span> Less ordinary. More extraordinary.
           </div>
@@ -351,7 +355,6 @@
                 <p>Meet a place through its stories.</p>
                 <span class="tile-label">FIND INSPIRATION IN KYOTO</span>
               </div>
-              <span class="decorative-sun" aria-hidden="true">✳</span>
             </button>
             <button
               class="experience-tile adventure-tile reveal"
@@ -367,7 +370,6 @@
                 <p>Step outside your usual.</p>
                 <span class="tile-label">START WITH CURIOSITY</span>
               </div>
-              <span class="contour-ring" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -566,58 +568,35 @@
           <svg class="cta-compass icon" aria-hidden="true">
             <use href="#i-compass" />
           </svg>
-          <p class="eyebrow light">YOUR NEXT CHAPTER IS OUT THERE</p>
+          <p class="eyebrow">YOUR NEXT CHAPTER IS OUT THERE</p>
           <h2 id="cta-title">
             A little less someday.<br />A little more <em>let’s go.</em>
           </h2>
           <p>
             Start with a place. Follow your curiosity. See where it takes you.
           </p>
-          <a class="btn btn-peach" href="#destinations"
+          <a class="btn btn-teal" href="#destinations"
             >Find your next adventure
             <svg class="icon" aria-hidden="true">
-              <use href="#i-compass" /></svg></a
-          ><span class="cta-decoration" aria-hidden="true"></span>
+              <use href="#i-compass" /></svg
+          ></a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container">
-        <div class="row gy-4 footer-top">
-          <div class="col-lg-5">
-            <a href="#home" class="brand footer-brand"
-              >wanderly<span class="brand-dot">.</span></a
-            >
-            <p>For the places you’ll go.<br />And the person you’ll become.</p>
-          </div>
-          <div class="col-6 col-lg-3 offset-lg-1">
-            <h3>Let’s explore</h3>
-            <ul>
-              <li><a href="#destinations">Our destinations</a></li>
-              <li><a href="#experiences">Find your experience</a></li>
-              <li><a href="#about">The Wanderly story</a></li>
-              <li><a href="#testimonials">Travel stories</a></li>
-            </ul>
-          </div>
-          <div class="col-6 col-lg-3">
-            <h3>A thoughtful journey</h3>
-            <p>Leave only footprints.<br />Take home a new perspective.</p>
-            <a
-              class="credits-link"
-              href="https://unsplash.com/license"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Photography via Unsplash<span class="visually-hidden">
-                (license, opens a new tab)</span
-              ></a
-            >
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>Cognifyz Internship · Task 3 · Frontend concept</span
-          ><a href="#home">Back to top ↑</a>
-        </div>
+      <div class="container footer-inner">
+        <a href="#home" class="brand footer-brand" aria-label="Wanderly home"
+          >wanderly<span class="brand-dot">.</span></a
+        >
+        <nav aria-label="Footer navigation">
+          <ul class="footer-links">
+            <li><a href="#home">Explore</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#experiences">Experiences</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </nav>
       </div>
     </footer>
 
@@ -630,7 +609,7 @@
       aria-describedby="guideDescription"
       aria-hidden="true"
     >
-      <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
           <div class="modal-header">
             <p class="eyebrow mb-0">YOUR NEXT CHAPTER</p>
@@ -642,6 +621,14 @@
             ></button>
           </div>
           <div class="modal-body">
+            <img
+              id="guideImage"
+              class="guide-image"
+              src="assets/images/bali.jpg"
+              alt=""
+              width="900"
+              height="360"
+            />
             <h2 id="guideTitle">Travel inspiration</h2>
             <p id="guideDescription"></p>
             <h3 class="guide-subtitle">Make room for</h3>

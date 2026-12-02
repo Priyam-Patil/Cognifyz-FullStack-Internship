@@ -1,99 +1,79 @@
-# Actual testing results
+# Wanderly testing report
 
 **Date:** 2 December 2026
 
-**Environment:** Windows, Microsoft Edge 151.0.4129.59 (Chromium), automated through Playwright. Static files were served with Python's HTTP server at `http://127.0.0.1:8080`. Each viewport was 900 CSS pixels high. Screenshots were visually inspected, including the complete section flow at mobile widths.
+**Environment:** Windows, Microsoft Edge 151.0.4129.59 (Chromium), automated with Playwright. The static website was served at `http://127.0.0.1:8080`. Viewports were 900 CSS pixels high. Tests cover the refined light coastal UI.
 
-## Footer refinement and final functionality verification
+## Responsive browser checks
 
-The final refinement removed the copyright symbol and the complete “2026 Wanderly. Made with curiosity.” text. Its wrapper and the now-unused year-update script were removed, so no blank footer item or missing-element JavaScript access remains. The bottom row naturally redistributes its two remaining items; mobile stacking retains its existing spacing. The logo, typography, colors, navigation, photography credit, and Back to top link remain.
+| Width  | Layout verified                                                                                                         | Page width | Result | Screenshot                            |
+| ------ | ----------------------------------------------------------------------------------------------------------------------- | ---------- | ------ | ------------------------------------- |
+| 1440px | Expanded navbar; three destination columns; three-column experience mosaic; two-column About; compact horizontal footer | 1440px     | Passed | [Desktop](screenshots/1440px.png)     |
+| 1024px | Expanded navbar; three destination columns; adjusted image crops and typography                                         | 1024px     | Passed | [Laptop](screenshots/1024px.png)      |
+| 768px  | Hamburger navbar; three narrower destination columns; two-column experience mosaic; stacked About                       | 768px      | Passed | [Tablet](screenshots/768px.png)       |
+| 390px  | Hamburger navbar; stacked hero controls, cards, experiences and principles; compact footer                              | 390px      | Passed | [Mobile](screenshots/390px.png)       |
+| 320px  | Narrow-screen text wrapping; single-column content; wrapping footer links; scrollable guide body                        | 320px      | Passed | [Small mobile](screenshots/320px.png) |
 
-Generic Instagram, Pinterest, and YouTube homepage links were removed because they were not Wanderly profiles. Their accompanying note, unused SVG symbols, and CSS were also removed. No replacement placeholder links were introduced.
+Every width was rendered and checked for horizontal overflow: `document.documentElement.scrollWidth` equaled `window.innerWidth`. All responsive page screenshots were refreshed. Screenshots use reduced motion after the interaction checks so every reveal element is visible.
 
-### Navigation and CTA checks
+## Navigation and CTAs
 
-At **each of 1440, 1024, 768, 390, and 320 pixels**, all **17 internal links** were clicked, including brand links, main navigation, CTAs, experience links, footer links, and Back to top. Each reached its expected hash. The skip link was tested separately using Tab and Enter. All HTML and SVG anchor targets resolved, IDs were unique, and no empty, `#`-only, or JavaScript placeholder links remained.
+At each width, all **17 internal links** were clicked, including the navbar, both brand links, hero controls, experience links, final CTA, and footer navigation. Each reached its expected hash. The skip link was checked separately with Tab and Enter.
 
-On all three collapsed-menu widths, the menu was opened before each navigation selection, and each selection closed it with `aria-expanded="false"`. The normal-motion collapse transition was additionally retested at 390px.
+The link count remains 17: the old Back to top footer control was removed for the minimal footer, and the hero gained an Our travel philosophy link to About. Former footer destinations remain reachable through the existing main navigation. The four footer links now point to `#home`, `#destinations`, `#experiences`, and `#about`.
 
-### Destination guides and modal closing checks
+All HTML and SVG anchor targets resolved, IDs were unique, and no empty, `#`-only, or JavaScript placeholder links remained. The section observer updated `aria-current="location"` when About entered view at each width.
 
-All **five guide triggers** (four distinct content variants) were tested at each width. Each showed the correct title and three ideas. Forward and backward Tab remained inside the dialog, and focus returned to the opening control. Escape, the close icon, Keep exploring, and backdrop clicks all dismissed the modal. No stale backdrop or body scroll lock remained.
+At 768px, 390px, and 320px, the hamburger was opened before each main-menu selection. Selections closed the menu and reset `aria-expanded`. Normal-motion collapse behavior was also checked separately.
 
-### Local assets and deployment-path checks
+## Destination guides and modal behavior
 
-All **11 unique HTML-referenced local assets** returned HTTP 200: six photographs, the favicon, two CSS files, and two JavaScript files. Every rendered image loaded. During local browser interactions there were **zero failed network requests, HTTP 404/other error responses, browser JavaScript errors, or error-level console messages**.
+All **five guide triggers**, covering four content variants, opened with the expected heading and three suggestions at every width. The destination photograph loaded, and the enhanced dialog fit within the viewport with a scrollable body.
 
-Asset references are relative, with no root-absolute asset paths. A simulated `/wanderly-preview/` repository prefix loaded the page and retained prefixed asset resolution; this is a path simulation, not a deployment. The remaining external footer destination, the Unsplash license page, was opened separately and resolved successfully.
+Escape, the close icon, Keep exploring, and backdrop clicks all closed the dialog. Forward and backward Tab stayed inside. The opening button regained focus, and no backdrop or body scroll lock remained. Keyboard Enter activation was tested at each width.
 
-### Responsive and accessibility checks
+A [390px guide screenshot](screenshots/guide-390px.png) records the refined mobile dialog.
 
-The page width equaled the viewport width at all five sizes. Updated full-page screenshots below were captured with reduced motion enabled so every revealed section is visible. Footer close-ups were visually inspected at all five widths: the removed text and its symbol are absent, and the remaining footer has no empty item or gap reserved for them.
+## Assets and path compatibility
 
-Fresh axe-core WCAG 2 A/AA and 2.1 AA scans returned **zero automated violations** at every size. Hero keyframes, image hover zoom, scroll reveals, and live switching to reduced motion were additionally verified at 390px. These checks preserve the existing multi-section layout, advanced CSS, and actual Bootstrap usage required by Task 3.
+All **11 unique referenced local assets** returned HTTP 200: six photographs, a favicon, two CSS files, and two JavaScript files. Reused card and guide image instances loaded successfully.
 
-The local preview server was stopped after testing. No backend or API endpoint was introduced, and the application was not deployed.
+At every width, the browser reported **zero JavaScript errors, error-level console messages, failed requests, or HTTP 404/other error responses** during the full interaction run.
 
-## Final pre-commit verification
+All asset references remain relative. A simulated `/wanderly-preview/` repository prefix loaded the page with prefixed script paths. This checks path resolution; it is not a GitHub Pages deployment. No backend or API endpoint was added.
 
-Before preparing the Task 3 commit, the full five-width functionality and asset check was repeated, along with a normal-motion mobile check. Results matched the refinement results above: 17 internal links, all five guide triggers, 11 unique local assets, all modal dismissal methods, no horizontal overflow, no failed requests or console errors, and zero automated accessibility violations at each width. Screenshots were refreshed. The deleted footer text and copyright symbol remain absent. Bootstrap files, their MIT license, and image attribution are retained. Local development tools and caches are excluded from staging.
+Original JPEG photography and Bootstrap distribution files were retained. Image attribution, Bootstrap's MIT license, and the development disclosure are in the project documentation. The favicon colors were updated to match the palette.
 
-## Responsive layouts
+## Motion and hover checks
 
-| Viewport   | Layout observed                                                                                                           | Page width | Results | Screenshot                            |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------- | ---------- | ------- | ------------------------------------- |
-| 1440 × 900 | Expanded navigation, three destination columns, editorial experience mosaic, two-column about layout                      | 1440px     | Passed  | [Desktop](screenshots/1440px.png)     |
-| 1024 × 900 | Expanded navigation, three destination columns, adjusted typography and image crops                                       | 1024px     | Passed  | [Laptop](screenshots/1024px.png)      |
-| 768 × 900  | Hamburger navigation, three narrower destination columns, two-column experience grid and principles, stacked about layout | 768px      | Passed  | [Tablet](screenshots/768px.png)       |
-| 390 × 900  | Hamburger navigation, single-column cards and experiences, stacked principles, two footer link columns                    | 390px      | Passed  | [Mobile](screenshots/390px.png)       |
-| 320 × 900  | Narrow-mobile type wrapping, single-column cards, experiences, principles, and footer                                     | 320px      | Passed  | [Small mobile](screenshots/320px.png) |
+- Hero keyframe animation was present in normal-motion mode.
+- IntersectionObserver reveal states became visible while scrolling.
+- Destination photographs zoomed within their rounded wrappers.
+- Revealed cards lifted 4px on hover, and primary buttons lifted 2px while changing to `#115E59`.
+- Switching to reduced motion disabled hero animation, smooth scrolling, card/button movement, and image zoom; all reveal content remained visible.
+- These states were checked at all five widths. Active section indication uses its own observer without a continuous scroll handler.
 
-For every width:
+## Accessibility checks
 
-- `document.documentElement.scrollWidth` equaled `window.innerWidth`: no horizontal page overflow.
-- All seven rendered image instances loaded successfully after scrolling; each had a positive `naturalWidth`.
-- No browser JavaScript errors, error-level console messages, or HTTP responses of 400 or above were observed during the test.
-- All internal hash links resolved to existing section IDs.
-- All four inspiration guide variants opened with the correct heading and content.
-- The modal kept Tab focus inside, closed with Escape, restored focus to its trigger, and closed through the Keep exploring button.
-- The final CTA reached Destinations and Back to top reached Home.
-- axe-core scans using WCAG 2 A, 2 AA, and 2.1 AA rules reported **zero automated violations**.
+Fresh axe-core scans using WCAG 2 A, 2 AA, and 2.1 AA rules returned **zero automated violations** for both the page and the open guide dialog at every width.
 
-At 768px, 390px, and 320px, the hamburger opened and updated `aria-expanded`. Selecting Experiences closed the menu, moved focus to the target section, and scrolled there.
+The skip link, Enter activation, forward/backward Tab, Escape, modal focus restoration, and visible 3px focus outlines were exercised. The darker `#526477` secondary-text variant is used on tinted surfaces; `#64748B` remains the standard secondary text color on light neutral surfaces.
 
-## Interaction and accessibility checks
+Automated results do not establish full WCAG conformance. Physical devices, Safari, Firefox, and screen-reader output were not tested.
 
-| Check                     | Actual result                                                                                                             |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| First Tab from page load  | Skip to content received focus with a visible 3px outline.                                                                |
-| Enter on skip link        | Focus moved to the main landmark.                                                                                         |
-| Hero CTA                  | Navigated to `#destinations`.                                                                                             |
-| Destination card hover    | Image transform applied; visual zoom stayed within the cropped image wrapper.                                             |
-| Dialog keyboard operation | Repeated Tab stayed inside; Escape closed; focus returned to the opening button.                                          |
-| Scroll reveal             | Pending reveal elements became visible after scrolling; observed via CSS state classes.                                   |
-| Reduced-motion emulation  | Smooth scrolling became `auto`, hero animation became `none`, reveal content stayed opaque, and hover zoom became `none`. |
-| Static source checks      | JavaScript syntax check passed; all local HTML asset references existed; no duplicate HTML IDs were found.                |
-| Final visual review       | Inspected desktop, laptop, tablet, both mobile layouts, and close-up mobile CTA captures.                                 |
+## Issues corrected during refinement
 
-## Issues found and corrected
+- Corrected hero image/overlay positioning after a grouped-selector edit displaced the hero copy; the final photo, overlay, and text align correctly at all five widths.
+- Resolved competing reveal and hover `transform` rules so the card lift works after scrolling and remains disabled with reduced motion.
+- Restored the close button's right alignment while increasing its touch target to 44px.
+- Removed obsolete footer layout rules, decorative rings, and unused peach-button styles. Credits and development information remain in documentation rather than the visible footer.
 
-1. **Mobile overflow:** the About row used a 48px Bootstrap gutter against a 20px mobile container inset, extending the page by 4px. Changed to `g-4 g-lg-5`: smaller gutters below desktop and generous gutters on large screens. Retested at all five widths.
-2. **Text contrast:** destination location labels and the destination footnote fell just below 4.5:1. Darkened both text colors and repeated the accessibility scans with no remaining automated violations.
-3. **Dialog Tab boundary:** repeated Tab could leave the dialog at the final button in the tested browser. Added explicit first/last-button wrapping and verified repeated Tab, Escape, and trigger-focus restoration at each width.
-4. **Mobile CTA decoration:** the decorative ring could paint over heading text. Added a local stacking context and placed the ring behind the content. Visually checked both mobile CTA crops; repeated CTA navigation, overflow, accessibility scans, and updated all five screenshots.
-5. **Image descriptions:** corrected the Kyoto and About alt text after inspecting the actual photographs.
+## Official Task 3 requirements
 
-## Scope and limits
+1. **Complex multi-section layout:** all existing content sections remain, including destinations, experiences, principles, About, fictional reviews, and CTA.
+2. **Advanced CSS:** reusable tokens, Flexbox, Grid, fluid typography, pseudo-elements, transitions, hover zoom, keyframes, responsive queries, and reduced-motion rules remain active.
+3. **Bootstrap framework:** local Bootstrap 5 grids, utilities, navbar collapse, buttons, and modal behavior remain in use.
 
-These are real rendered-browser checks using viewport emulation, not tests on physical phones or tablets. Safari, Firefox, iOS browser chrome, screen-reader output, were not tested. The remaining external photography-license link was checked separately during refinement. Automated accessibility checks do not establish full WCAG conformance. Tasks 1 and 2 were not inspected, so visual difference from those projects was not directly compared. Website implementation was confined to this Task 3 folder. Repository publication also updates the root README and ignore rules; completed Tasks 1 and 2 are excluded from the Task 3 commit. The application was not deployed.
+## Repeat the checks
 
-## Recheck manually
-
-1. Start the server using the README instructions and open the page in a browser.
-2. Set device-tool viewport widths to 1440, 1024, 768, 390, and 320 pixels.
-3. Scroll the entire page and check card alignment, image loading, text wrapping, and section spacing.
-4. Open the hamburger where shown; choose a section; confirm that the menu closes.
-5. Open each destination guide. Tab and Shift+Tab through its controls, then close using Escape or the button.
-6. Reload and use only the keyboard to reach the skip link, navigation, cards, and footer.
-7. Emulate `prefers-reduced-motion: reduce` in the browser Rendering panel; reload and scroll again.
-8. Inspect Console and Network for errors. Compare `document.documentElement.scrollWidth` with `window.innerWidth` in the console.
+Run the static server using the README instructions. Inspect the five widths in browser device tools, click all section links and guides, test keyboard controls, emulate reduced motion, and check Console and Network. Stop the server with Ctrl+C after testing.
