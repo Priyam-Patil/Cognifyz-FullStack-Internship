@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0369A1" />
+    <meta
+      name="description"
+      content="A calm workspace to organize tasks and make progress."
+    />
+    <title>Taskly — Your task workspace</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="header-inner">
+        <a class="brand" href="/"
+          ><span class="brand-mark" aria-hidden="true">✓</span>Taskly<span
+            class="brand-divider"
+          ></span
+          ><span class="workspace">Your workspace</span></a
+        ><span class="header-note">A little structure. A clearer day.</span>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">MAKE ROOM FOR WHAT MATTERS</p>
+          <h1>Your day, organized.</h1>
+          <p class="subtitle">
+            Bring your tasks together. Move forward with focus.
+          </p>
+        </div>
+        <button id="add-task" class="button primary">
+          <span aria-hidden="true">＋</span> New task
+        </button>
+      </section>
+      <section class="stats" aria-label="Task overview">
+        <article class="stat">
+          <div class="stat-label">
+            Total tasks
+            <span class="stat-symbol blue" aria-hidden="true">▤</span>
+          </div>
+          <strong id="total-count">—</strong>
+          <p>Everything on your radar</p>
+        </article>
+        <article class="stat">
+          <div class="stat-label">
+            Pending <span class="stat-symbol amber" aria-hidden="true">◷</span>
+          </div>
+          <strong id="pending-count">—</strong>
+          <p>Ready for your attention</p>
+        </article>
+        <article class="stat">
+          <div class="stat-label">
+            Completed
+            <span class="stat-symbol green" aria-hidden="true">✓</span>
+          </div>
+          <strong id="completed-count">—</strong>
+          <p>Small steps, real progress</p>
+        </article>
+        <article class="stat progress-card">
+          <div class="stat-label">
+            Completion
+            <span class="stat-symbol blue" aria-hidden="true">↗</span>
+          </div>
+          <strong id="progress-count">—</strong
+          ><progress
+            id="progress"
+            max="100"
+            value="0"
+            aria-label="Task completion"
+          >
+            0%
+          </progress>
+          <p id="progress-caption">Your progress at a glance</p>
+        </article>
+      </section>
+      <section class="tasks-section" aria-labelledby="tasks-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="tasks-heading">
+              Your tasks <span id="visible-count" class="count-badge">0</span>
+            </h2>
+            <p>A clear view of what’s next.</p>
+          </div>
+          <button id="refresh" class="button quiet">↻ Refresh</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span aria-hidden="true">⌕</span
+            ><label class="sr-only" for="search">Search tasks</label
+            ><input
+              id="search"
+              type="search"
+              placeholder="Search title or description…"
+            />
+          </div>
+          <div class="filter">
+            <label for="status-filter">Status</label
+            ><select id="status-filter">
+              <option value="">All statuses</option>
+              <option>Pending</option>
+              <option>Completed</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="priority-filter">Priority</label
+            ><select id="priority-filter">
+              <option value="">All priorities</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="sort">Sort by</label
+            ><select id="sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="due">Due date</option>
+            </select>
+          </div>
+        </div>
+        <div id="fetch-error" class="error-panel" role="alert" hidden>
+          <p id="fetch-error-text"></p>
+          <button id="retry" class="button">Try again</button>
+        </div>
+        <div id="loading" class="loading" role="status">
+          <span class="spinner"></span> Loading your workspace…
+        </div>
+        <div id="task-list" class="task-grid" aria-busy="true"></div>
+        <div id="empty" class="empty" hidden>
+          <span class="empty-icon" aria-hidden="true">✓</span>
+          <h3 id="empty-title">A fresh start awaits</h3>
+          <p id="empty-text">
+            Create your first task and give your day a little direction.
+          </p>
+          <button id="empty-action" class="button primary">
+            Create a task
+          </button>
+        </div>
+      </section>
+      <p class="storage-note">
+        <span aria-hidden="true">ⓘ</span> Demo workspace · Tasks are stored
+        temporarily and reset when the server restarts.
+      </p>
+    </main>
+    <footer>Taskly — Task Management System</footer>
+    <div
+      id="notification"
+      class="notification"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    ></div>
+    <dialog id="task-dialog" aria-labelledby="dialog-title">
+      <form id="task-form" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">A LITTLE PLAN GOES A LONG WAY</p>
+            <h2 id="dialog-title">Create a task</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button close-dialog"
+            aria-label="Close task form"
+          >
+            ×
+          </button>
+        </div>
+        <p class="form-note">
+          Give your next step a name. Fields marked * are required.
+        </p>
+        <div id="form-error" class="inline-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="title">Task title <span aria-hidden="true">*</span></label
+          ><input
+            id="title"
+            name="title"
+            required
+            maxlength="100"
+            placeholder="What would you like to get done?"
+            aria-describedby="title-error"
+          /><span id="title-error" class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="description"
+            >Description <span class="optional">(optional)</span></label
+          ><textarea
+            id="description"
+            name="description"
+            maxlength="1000"
+            rows="3"
+            placeholder="Add a few helpful details…"
+            aria-describedby="description-error"
+          ></textarea
+          ><span id="description-error" class="field-error"></span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="category">Category *</label
+            ><select id="category" name="category">
+              <option>Work</option>
+              <option>Personal</option>
+              <option>Learning</option>
+              <option>Health</option></select
+            ><span id="category-error" class="field-error"></span>
+          </div>
+          <div class="field">
+            <label for="priority">Priority *</label
+            ><select id="priority" name="priority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option></select
+            ><span id="priority-error" class="field-error"></span>
+          </div>
+          <div class="field">
+            <label for="dueDate"
+              >Due date <span class="optional">(optional)</span></label
+            ><input
+              id="dueDate"
+              name="dueDate"
+              type="date"
+              min="0001-01-01"
+              max="9999-12-31"
+            /><span id="dueDate-error" class="field-error"></span>
+          </div>
+          <div class="field">
+            <label for="status">Status *</label
+            ><select id="status" name="status">
+              <option>Pending</option>
+              <option>Completed</option></select
+            ><span id="status-error" class="field-error"></span>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="button close-dialog">Cancel</button
+          ><button id="save-task" class="button primary" type="submit">
+            Create task
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog
+      id="delete-dialog"
+      aria-labelledby="delete-title"
+      aria-describedby="delete-description"
+    >
+      <div class="delete-content">
+        <span class="delete-icon" aria-hidden="true">×</span>
+        <h2 id="delete-title">Delete this task?</h2>
+        <p id="delete-description"></p>
+        <p class="secondary">This action cannot be undone.</p>
+        <div id="delete-error" class="inline-error" role="alert" hidden></div>
+        <div class="dialog-footer">
+          <button id="cancel-delete" class="button" autofocus>Keep task</button
+          ><button id="confirm-delete" class="button danger">
+            Delete task
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

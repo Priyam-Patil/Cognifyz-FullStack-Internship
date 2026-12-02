@@ -1,0 +1,22 @@
+
+> taskly@1.0.0 test
+> node --test
+
+✔ HTTP CRUD lifecycle, UUID uniqueness, immutable identity and timestamps (138.2672ms)
+✔ HTTP rejects invalid payloads independently of the client (71.3139ms)
+✔ HTTP missing IDs, malformed IDs and unknown API routes (25.6267ms)
+Unexpected server error: Private implementation details
+✔ unexpected server failures return a safe consistent JSON error (7.4127ms)
+✔ fresh server stores restore seeds and discard mutations (14.801ms)
+✔ normalizes text and allows optional fields (4.6536ms)
+✔ rejects missing, wrong-type, unknown and out-of-range fields (5.1636ms)
+✔ calendar dates and UUIDs are strict (1.0846ms)
+✔ status patch accepts only a status property (1.0151ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 817.6919

@@ -4,7 +4,7 @@ A collection of practical projects completed during my Full Stack Development In
 
 ## Internship progress
 
-**4 out of 5 tasks completed.** Task 5 is not included in this repository.
+**5 out of 5 selected tasks completed.**
 
 ## Completed projects
 
@@ -12,8 +12,9 @@ A collection of practical projects completed during my Full Stack Development In
 | --- | --- | --- | --- |
 | [Task 01](Task-01-Basic-Server-Interaction/) | Student Registration System | HTML5, CSS3, Node.js, Express.js, EJS | Completed |
 | [Task 02](Task-02-Form-Validation/) | Gather — Event Registration System | HTML5, CSS3, Vanilla JavaScript, Node.js, Express.js, EJS, in-memory storage | Completed |
-| [Task 03](Task-03-Responsive-Design/) | Wanderly — Travel & Tourism Website | HTML5, CSS3, Bootstrap 5.3.8, Vanilla JavaScript | Completed |
-| [Task 04](Task-04-Dynamic-DOM-Manipulation/) | SecureFlow — Interactive Account Registration System | HTML5, CSS3, Vanilla JavaScript | Completed |
+| [Task 03](Task-03-Responsive-Design/) | Wanderly — Travel and Tourism Website | HTML5, CSS3, Bootstrap 5.3.8, Vanilla JavaScript | Completed |
+| [Task 04](Task-04-Dynamic-DOM-Manipulation/) | SecureFlow — Account Registration Demo | HTML5, CSS3, Vanilla JavaScript | Completed |
+| [Task 05](Task-05-API-Integration/) | Taskly — Smart Task Management System | HTML5, CSS3, Vanilla JavaScript, Fetch API, Node.js, Express.js, in-memory storage | Completed |
 
 ### Task 01: HTML Structure and Basic Server Interaction
 
@@ -48,6 +49,26 @@ SecureFlow is a frontend-only account registration demonstration with welcome, r
 Vanilla JavaScript handles safe DOM updates, temporary profile state and guarded hash-based routing without full page reloads. Passwords are cleared after validation, never displayed in review and never persisted. Use fictional details only; no real account is created and no submitted data is transmitted.
 
 See the [Task 04 README](Task-04-Dynamic-DOM-Manipulation/README.md), [implementation and demonstration guide](Task-04-Dynamic-DOM-Manipulation/IMPLEMENTATION_GUIDE.md), and [actual testing report](Task-04-Dynamic-DOM-Manipulation/TESTING_REPORT.md). The project includes 43 automated tests, accessibility results, measured contrast checks and screenshots at five viewport widths.
+
+### Task 05: API Integration and Front-End Interaction
+
+Taskly is a responsive task management dashboard with a premium light ocean-blue theme. Its Express REST API supports creating, reading, editing, completing and deleting task objects stored in a temporary JavaScript array. Server-generated UUIDs and timestamps identify each task; restarting the server restores four fictional demonstration tasks.
+
+Vanilla JavaScript communicates with the same-origin API using Fetch and async/await. The dashboard includes counts, completion progress, search, status and priority filters, sorting, accessible dialogs, loading indicators, notifications and retry recovery. Independent client-side and server-side validation, safe DOM rendering and consistent JSON error responses support reliable interaction.
+
+Final verification includes nine automated tests using Node's built-in runner and actual HTTP requests, 26 grouped Edge browser checks, and 15 accessibility scans across the dashboard and both dialogs at 1440px, 1024px, 768px, 390px and 320px. See the [Task 05 README](Task-05-API-Integration/README.md), [implementation and demonstration guide](Task-05-API-Integration/docs/implementation-guide.md), and [actual testing results and screenshots](Task-05-API-Integration/docs/testing-results.md) for details and testing limitations.
+
+## Run Task 05 locally
+
+Use Node.js 22.12 or newer, then run from the repository root:
+
+```sh
+cd Task-05-API-Integration
+npm ci
+npm start
+```
+
+Open http://localhost:3005 and stop the server with Ctrl+C. Changes are temporary and reset on server restart. Run `npm test` for automated validation and HTTP tests. With Microsoft Edge installed and the manual server stopped, run `npm run test:browser` for browser workflows, accessibility scans and screenshot capture. The application has not been deployed.
 
 ## Run Task 04 locally
 
@@ -149,22 +170,34 @@ Cognifyz-FullStack-Internship/
 │   ├── README.md
 │   ├── IMPLEMENTATION_GUIDE.md
 │   └── TESTING_REPORT.md
-└── Task-03-Responsive-Design/
-    ├── .gitignore
-    ├── index.html
+├── Task-03-Responsive-Design/
+│   ├── .gitignore
+│   ├── index.html
+│   ├── README.md
+│   ├── assets/
+│   │   ├── css/style.css
+│   │   ├── js/main.js
+│   │   ├── images/
+│   │   └── vendor/bootstrap/
+│   └── docs/
+│       ├── implementation-guide.md
+│       ├── testing-results.md
+│       └── screenshots/
+└── Task-05-API-Integration/
+    ├── server.js
+    ├── routes/tasks.js
+    ├── lib/validation.js
+    ├── data/task-store.js
+    ├── public/
+    ├── tests/
+    ├── scripts/browser-check.mjs
+    ├── package.json
+    ├── package-lock.json
     ├── README.md
-    ├── assets/
-    │   ├── css/style.css
-    │   ├── js/main.js
-    │   ├── images/
-    │   └── vendor/bootstrap/
     └── docs/
-        ├── implementation-guide.md
-        ├── testing-results.md
-        └── screenshots/
 ```
 
-Only completed Tasks 01, 02, 03, and 04 are included. Dependencies, `.local/` development tools, environment secrets, caches, logs, generated build output, and unfinished task folders are excluded from Git. Each project keeps its own setup instructions; server-based projects include their dependency lockfiles.
+All five selected tasks (01–05) are completed and included. Tasks 06, 07 and 08 are not part of this selection. Dependencies, `.local/` development tools, environment secrets, caches, logs, generated build output, and unfinished task folders are excluded from Git. Each project keeps its own setup instructions; server-based projects include their dependency lockfiles.
 
 ## Author
 

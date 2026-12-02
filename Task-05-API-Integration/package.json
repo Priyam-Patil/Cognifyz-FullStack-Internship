@@ -1,0 +1,23 @@
+{
+  "name": "taskly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Taskly — in-memory task management dashboard",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "test:browser": "node scripts/browser-check.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.57.0"
+  }
+}

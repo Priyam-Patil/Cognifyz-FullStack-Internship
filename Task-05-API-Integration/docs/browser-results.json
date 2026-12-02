@@ -1,0 +1,1157 @@
+{
+  "passed": true,
+  "completedAt": "2026-12-02T11:22:07.165Z",
+  "node": "v26.13.1",
+  "browser": "151.0.4129.59",
+  "checks": [
+    "Initial API data and dashboard counts",
+    "Invalid form submission displays and focuses title error",
+    "POST creates a task and refreshes counts",
+    "PUT edits and reloads server data",
+    "PATCH toggles both statuses and updates counts",
+    "Browser refresh reloads current server state",
+    "Search by description, status and priority filters, empty matches, due-date and creation sorting",
+    "Delete cancellation and confirmed DELETE",
+    "Keyboard opening, dialog focus containment, Escape and focus restoration",
+    "Loading indicator and duplicate-request prevention",
+    "Network failure, preserved form and task state, retry recovery",
+    "Empty workspace (controlled API response)",
+    "Rejected PUT, PATCH and DELETE preserve rendered state and editable values",
+    "HTML-like task input renders as literal safe text",
+    "Actual stopped-server connection failure and successful restart/retry",
+    "Actual process restart restores demonstration tasks and clears mutations",
+    "1440px dashboard without overflow and usable task dialog",
+    "1024px dashboard without overflow and usable task dialog",
+    "768px dashboard without overflow and usable task dialog",
+    "390px dashboard without overflow and usable task dialog",
+    "320px dashboard without overflow and usable task dialog",
+    "Measured text contrast meets 4.5:1 for all listed color pairs",
+    "Measured form control boundary contrast meets 3:1",
+    "No unexpected browser console errors or failed assets",
+    "Browser Network captured all CRUD HTTP methods and JSON responses",
+    "Local favicon and every visible link resolve"
+  ],
+  "issues": [],
+  "contrasts": [
+    {
+      "name": "Headings",
+      "foreground": "#0F172A",
+      "background": "#FFFFFF",
+      "ratio": 17.85
+    },
+    {
+      "name": "Secondary on page",
+      "foreground": "#5B6B82",
+      "background": "#F4F8FC",
+      "ratio": 5.08
+    },
+    {
+      "name": "Secondary on cards",
+      "foreground": "#64748B",
+      "background": "#FFFFFF",
+      "ratio": 4.76
+    },
+    {
+      "name": "Primary button",
+      "foreground": "#FFFFFF",
+      "background": "#0369A1",
+      "ratio": 5.93
+    },
+    {
+      "name": "Hover button",
+      "foreground": "#FFFFFF",
+      "background": "#075985",
+      "ratio": 7.56
+    },
+    {
+      "name": "Success",
+      "foreground": "#047857",
+      "background": "#ECFDF5",
+      "ratio": 5.21
+    },
+    {
+      "name": "Pending",
+      "foreground": "#B45309",
+      "background": "#FFF7ED",
+      "ratio": 4.73
+    },
+    {
+      "name": "Delete button",
+      "foreground": "#FFFFFF",
+      "background": "#DC2626",
+      "ratio": 4.83
+    },
+    {
+      "name": "Blue tag",
+      "foreground": "#0369A1",
+      "background": "#F0F9FF",
+      "ratio": 5.57
+    },
+    {
+      "name": "Form control borders",
+      "foreground": "#7B8DA5",
+      "background": "#FFFFFF",
+      "ratio": 3.39,
+      "required": 3
+    }
+  ],
+  "accessibility": [
+    {
+      "width": 1440,
+      "surface": "dashboard",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "surface": "task dialog",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "surface": "delete dialog",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "surface": "dashboard",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "surface": "task dialog",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "surface": "delete dialog",
+      "violations": []
+    },
+    {
+      "width": 768,
+      "surface": "dashboard",
+      "violations": []
+    },
+    {
+      "width": 768,
+      "surface": "task dialog",
+      "violations": []
+    },
+    {
+      "width": 768,
+      "surface": "delete dialog",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "surface": "dashboard",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "surface": "task dialog",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "surface": "delete dialog",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "surface": "dashboard",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "surface": "task dialog",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "surface": "delete dialog",
+      "violations": []
+    }
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "status": 201,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": {
+          "title": "Browser verification task",
+          "description": "A fictional browser test task",
+          "category": "Work",
+          "priority": "High",
+          "status": "Pending",
+          "dueDate": "2026-12-12",
+          "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a",
+          "createdAt": "2026-12-02T11:21:41.339Z",
+          "updatedAt": "2026-12-02T11:21:41.339Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Browser verification task",
+            "description": "A fictional browser test task",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "2026-12-12",
+            "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a",
+            "createdAt": "2026-12-02T11:21:41.339Z",
+            "updatedAt": "2026-12-02T11:21:41.339Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "path": "/api/tasks/37115050-6d0b-45c0-a8fc-3490078bbc0a",
+      "body": {
+        "success": true,
+        "data": {
+          "title": "Updated browser task",
+          "description": "A fictional browser test task",
+          "category": "Work",
+          "priority": "High",
+          "status": "Pending",
+          "dueDate": "2026-12-12",
+          "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a",
+          "createdAt": "2026-12-02T11:21:41.339Z",
+          "updatedAt": "2026-12-02T11:21:41.744Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Updated browser task",
+            "description": "A fictional browser test task",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "2026-12-12",
+            "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a",
+            "createdAt": "2026-12-02T11:21:41.339Z",
+            "updatedAt": "2026-12-02T11:21:41.744Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "PATCH",
+      "status": 200,
+      "path": "/api/tasks/37115050-6d0b-45c0-a8fc-3490078bbc0a/status",
+      "body": {
+        "success": true,
+        "data": {
+          "title": "Updated browser task",
+          "description": "A fictional browser test task",
+          "category": "Work",
+          "priority": "High",
+          "status": "Completed",
+          "dueDate": "2026-12-12",
+          "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a",
+          "createdAt": "2026-12-02T11:21:41.339Z",
+          "updatedAt": "2026-12-02T11:21:41.866Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Updated browser task",
+            "description": "A fictional browser test task",
+            "category": "Work",
+            "priority": "High",
+            "status": "Completed",
+            "dueDate": "2026-12-12",
+            "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a",
+            "createdAt": "2026-12-02T11:21:41.339Z",
+            "updatedAt": "2026-12-02T11:21:41.866Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "PATCH",
+      "status": 200,
+      "path": "/api/tasks/37115050-6d0b-45c0-a8fc-3490078bbc0a/status",
+      "body": {
+        "success": true,
+        "data": {
+          "title": "Updated browser task",
+          "description": "A fictional browser test task",
+          "category": "Work",
+          "priority": "High",
+          "status": "Pending",
+          "dueDate": "2026-12-12",
+          "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a",
+          "createdAt": "2026-12-02T11:21:41.339Z",
+          "updatedAt": "2026-12-02T11:21:41.991Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Updated browser task",
+            "description": "A fictional browser test task",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "2026-12-12",
+            "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a",
+            "createdAt": "2026-12-02T11:21:41.339Z",
+            "updatedAt": "2026-12-02T11:21:41.991Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Updated browser task",
+            "description": "A fictional browser test task",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "2026-12-12",
+            "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a",
+            "createdAt": "2026-12-02T11:21:41.339Z",
+            "updatedAt": "2026-12-02T11:21:41.991Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "DELETE",
+      "status": 200,
+      "path": "/api/tasks/37115050-6d0b-45c0-a8fc-3490078bbc0a",
+      "body": {
+        "success": true,
+        "data": {
+          "id": "37115050-6d0b-45c0-a8fc-3490078bbc0a"
+        },
+        "message": "Task deleted."
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": []
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "status": 400,
+      "path": "/api/tasks/41d42821-5856-42a5-a541-0b919943d0fc",
+      "body": {
+        "success": false,
+        "message": "Deliberate verification rejection.",
+        "errors": {}
+      }
+    },
+    {
+      "method": "PATCH",
+      "status": 400,
+      "path": "/api/tasks/41d42821-5856-42a5-a541-0b919943d0fc/status",
+      "body": {
+        "success": false,
+        "message": "Deliberate verification rejection.",
+        "errors": {}
+      }
+    },
+    {
+      "method": "DELETE",
+      "status": 400,
+      "path": "/api/tasks/41d42821-5856-42a5-a541-0b919943d0fc",
+      "body": {
+        "success": false,
+        "message": "Deliberate verification rejection.",
+        "errors": {}
+      }
+    },
+    {
+      "method": "POST",
+      "status": 201,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": {
+          "title": "<img src=x onerror=alert(1)>",
+          "description": "",
+          "category": "Work",
+          "priority": "Medium",
+          "status": "Pending",
+          "dueDate": "",
+          "id": "d8e98a3b-106d-4d33-a205-f9bf0935e79c",
+          "createdAt": "2026-12-02T11:21:45.297Z",
+          "updatedAt": "2026-12-02T11:21:45.297Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "<img src=x onerror=alert(1)>",
+            "description": "",
+            "category": "Work",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "d8e98a3b-106d-4d33-a205-f9bf0935e79c",
+            "createdAt": "2026-12-02T11:21:45.297Z",
+            "updatedAt": "2026-12-02T11:21:45.297Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "DELETE",
+      "status": 200,
+      "path": "/api/tasks/d8e98a3b-106d-4d33-a205-f9bf0935e79c",
+      "body": {
+        "success": true,
+        "data": {
+          "id": "d8e98a3b-106d-4d33-a205-f9bf0935e79c"
+        },
+        "message": "Task deleted."
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "41d42821-5856-42a5-a541-0b919943d0fc",
+            "createdAt": "2026-12-02T11:21:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "e41ca7c2-e886-4d4d-a2a0-3b46ec657c06",
+            "createdAt": "2026-12-02T11:20:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "6c58ed00-87fc-43ae-a0dd-6fbcc2a523ff",
+            "createdAt": "2026-12-02T11:19:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "8e7850a9-9d6b-49e1-a09b-80b5336d745a",
+            "createdAt": "2026-12-02T11:18:38.666Z",
+            "updatedAt": "2026-12-02T11:21:38.666Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "26f9fdc9-ab30-4313-a873-ddc5d3b50d82",
+            "createdAt": "2026-12-02T11:21:48.531Z",
+            "updatedAt": "2026-12-02T11:21:48.531Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "f3a54e5a-877d-4809-b8df-54ab1dbf9543",
+            "createdAt": "2026-12-02T11:20:48.531Z",
+            "updatedAt": "2026-12-02T11:21:48.531Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "06e10f44-f5ee-4d92-9886-19d57b525e0f",
+            "createdAt": "2026-12-02T11:19:48.531Z",
+            "updatedAt": "2026-12-02T11:21:48.531Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "9532c90b-9bf5-4115-804e-e086a2977251",
+            "createdAt": "2026-12-02T11:18:48.531Z",
+            "updatedAt": "2026-12-02T11:21:48.531Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "path": "/api/tasks",
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "title": "Shape the next product release",
+            "description": "Turn customer feedback into a focused plan for the next sprint.",
+            "category": "Work",
+            "priority": "High",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "674f3d7e-b0b0-4fa3-bc1b-aa08c8133776",
+            "createdAt": "2026-12-02T11:21:49.131Z",
+            "updatedAt": "2026-12-02T11:21:49.131Z"
+          },
+          {
+            "title": "Explore the Fetch API",
+            "description": "Practice async requests and meaningful error handling.",
+            "category": "Learning",
+            "priority": "Medium",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "f9342e93-bf4e-4449-b365-b538670f9476",
+            "createdAt": "2026-12-02T11:20:49.131Z",
+            "updatedAt": "2026-12-02T11:21:49.131Z"
+          },
+          {
+            "title": "Make time for a mindful walk",
+            "description": "Step away from the screen and recharge outdoors.",
+            "category": "Health",
+            "priority": "Low",
+            "status": "Completed",
+            "dueDate": "",
+            "id": "84bedd06-2a69-4719-ad18-7328d768c3fc",
+            "createdAt": "2026-12-02T11:19:49.131Z",
+            "updatedAt": "2026-12-02T11:21:49.131Z"
+          },
+          {
+            "title": "Plan a weekend reading session",
+            "description": "Pick a book and set aside an uninterrupted hour.",
+            "category": "Personal",
+            "priority": "Low",
+            "status": "Pending",
+            "dueDate": "",
+            "id": "17cb7fa8-a27e-4da8-a8ae-693ea26921a9",
+            "createdAt": "2026-12-02T11:18:49.131Z",
+            "updatedAt": "2026-12-02T11:21:49.131Z"
+          }
+        ]
+      }
+    }
+  ]
+}
