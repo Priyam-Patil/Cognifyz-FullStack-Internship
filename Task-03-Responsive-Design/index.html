@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Wanderly — a little curiosity, a world of possibility. Discover beautiful destinations and thoughtful travel inspiration."
+    />
+    <meta name="theme-color" content="#103f3b" />
+    <title>Wanderly — Go somewhere that stays with you.</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/images/hero-mountains.jpg" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script
+      src="assets/vendor/bootstrap/bootstrap.bundle.min.js"
+      defer
+    ></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- One local SVG sprite keeps icons sharp without an icon library. -->
+    <svg
+      class="icon-sprite"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="i-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m16 8-2 6-6 2 2-6Z" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+        <circle cx="12" cy="10" r="2" />
+      </symbol>
+      <symbol id="i-mountain" viewBox="0 0 24 24">
+        <path d="m2 20 8-16 5 9 2-4 5 11ZM7 10l3 3 3-3" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+        />
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M20 3C8 2 2 9 6 16s16 2 14-13ZM4 21 16 9" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          d="M20 5c-3-3-7-1-8 1-1-2-5-4-8-1-5 5 3 11 8 15 5-4 13-10 8-15Z"
+        />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="m12 2 8 3v7c0 5-8 10-8 10S4 17 4 12V5ZM8 12l3 3 5-6" />
+      </symbol>
+      <symbol id="i-culture" viewBox="0 0 24 24">
+        <path d="m2 8 10-6 10 6ZM4 10v9m5-9v9m6-9v9m5-9v9M2 22h20" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-lg container"
+        aria-label="Main navigation"
+      >
+        <a class="navbar-brand brand" href="#home" aria-label="Wanderly home"
+          ><svg class="brand-mark" viewBox="0 0 40 36" aria-hidden="true">
+            <path d="m3 10 8 20 9-25 9 25 8-20" />
+            <circle cx="35" cy="4" r="3" /></svg
+          >wanderly<span class="brand-dot">.</span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto gap-lg-4">
+            <li class="nav-item">
+              <a class="nav-link" href="#destinations">Destinations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#experiences">Experiences</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">Our story</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#testimonials">Travel stories</a>
+            </li>
+          </ul>
+          <a class="btn btn-teal nav-cta" href="#destinations"
+            >Find your escape
+            <svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg
+          ></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <img
+          class="hero-image"
+          src="assets/images/hero-mountains.jpg"
+          width="2200"
+          height="1467"
+          alt="Sunlit mountain peaks rising into clouds above a forested valley"
+          fetchpriority="high"
+        />
+        <div class="hero-shade"></div>
+        <div class="container hero-content">
+          <p class="eyebrow light"><span></span> FOR THE CURIOUS AT HEART</p>
+          <h1 id="hero-title">
+            Go somewhere<br />that <em>stays with you.</em>
+          </h1>
+          <p class="hero-description">
+            A quiet mountain morning. An unfamiliar street.<br
+              class="d-none d-sm-block"
+            />
+            A story you’ll tell for years. Your next chapter starts here.
+          </p>
+          <a class="btn btn-peach" href="#destinations"
+            >Explore destinations
+            <svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg
+          ></a>
+          <div class="hero-note">
+            <span class="small-line"></span> Less ordinary. More extraordinary.
+          </div>
+        </div>
+        <div class="hero-bottom container">
+          <span>A WORLD WAITING TO BE FELT</span
+          ><a href="#destinations"
+            >Scroll to discover <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div class="location-tag">
+          <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg
+          ><span>Somewhere above the everyday</span>
+        </div>
+      </section>
+
+      <div class="intro-strip">
+        <div class="container">
+          <p>Take the scenic route.</p>
+          <span
+            >Thoughtful escapes. Local perspectives. Unforgettable places.</span
+          ><svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>
+        </div>
+      </div>
+
+      <section
+        class="section-space"
+        id="destinations"
+        aria-labelledby="destinations-title"
+      >
+        <div class="container">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">PLACES THAT CALL TO YOU</p>
+              <h2 id="destinations-title">A world of <em>possibility.</em></h2>
+            </div>
+            <p>
+              From the paths less taken to the places<br
+                class="d-none d-lg-block"
+              />
+              you’ve always dreamed of. Where will you go?
+            </p>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <article class="destination-card reveal">
+                <div class="card-image">
+                  <img
+                    src="assets/images/bali.jpg"
+                    alt="Traditional Balinese temple framed by tropical greenery"
+                    width="900"
+                    height="1125"
+                    loading="lazy"
+                  /><span class="image-label">THE SLOW LIFE</span>
+                </div>
+                <div class="destination-body">
+                  <p class="location">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-pin" /></svg
+                    >INDONESIA
+                  </p>
+                  <h3>Bali, beyond the ordinary</h3>
+                  <p>
+                    Temple mornings, emerald landscapes, and a little time to
+                    simply be.
+                  </p>
+                  <button
+                    class="text-button"
+                    data-guide="bali"
+                    data-bs-toggle="modal"
+                    data-bs-target="#travelGuide"
+                  >
+                    Discover Bali <span aria-hidden="true">＋</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="destination-card reveal">
+                <div class="card-image">
+                  <img
+                    src="assets/images/dolomites.jpg"
+                    alt="Alpine lake surrounded by steep mountains and green forest"
+                    width="1000"
+                    height="667"
+                    loading="lazy"
+                  /><span class="image-label">INTO THE WILD</span>
+                </div>
+                <div class="destination-body">
+                  <p class="location">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-pin" /></svg
+                    >ITALY
+                  </p>
+                  <h3>The Italian alpine escape</h3>
+                  <p>
+                    Mirror-still lakes, mountain trails, and views that make you
+                    pause.
+                  </p>
+                  <button
+                    class="text-button"
+                    data-guide="alps"
+                    data-bs-toggle="modal"
+                    data-bs-target="#travelGuide"
+                  >
+                    Discover the Italian Alps <span aria-hidden="true">＋</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="destination-card reveal">
+                <div class="card-image">
+                  <img
+                    src="assets/images/kyoto.jpg"
+                    alt="Japanese pagoda above a traditional Kyoto street at dusk"
+                    width="900"
+                    height="600"
+                    loading="lazy"
+                  /><span class="image-label">A DIFFERENT PERSPECTIVE</span>
+                </div>
+                <div class="destination-body">
+                  <p class="location">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-pin" /></svg
+                    >JAPAN
+                  </p>
+                  <h3>Find your rhythm in Kyoto</h3>
+                  <p>
+                    Quiet gardens, lantern-lit lanes, and traditions with
+                    stories to tell.
+                  </p>
+                  <button
+                    class="text-button"
+                    data-guide="kyoto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#travelGuide"
+                  >
+                    Discover Kyoto <span aria-hidden="true">＋</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="section-footnote">
+            A little inspiration, a lot of possibility. Explore each place for a
+            starting point.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="experiences section-space"
+        id="experiences"
+        aria-labelledby="experiences-title"
+      >
+        <div class="container">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">FOLLOW YOUR KIND OF WONDER</p>
+              <h2 id="experiences-title">
+                It’s a feeling.<br />Not just <em>a destination.</em>
+              </h2>
+            </div>
+            <p>
+              Chase a little adventure. Find a little stillness.<br
+                class="d-none d-lg-block"
+              />
+              Make room for whatever moves you.
+            </p>
+          </div>
+          <!-- CSS Grid makes the editorial mosaic; Bootstrap handles the other section grids. -->
+          <div class="experience-grid">
+            <a
+              class="experience-tile experience-large reveal"
+              href="#destinations"
+              ><img
+                src="assets/images/hiking.jpg"
+                width="1000"
+                height="667"
+                alt="Hikers following a trail through a dramatic mountain valley"
+                loading="lazy"
+              />
+              <div class="tile-content">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-mountain" />
+                </svg>
+                <h3>Mountain moments</h3>
+                <p>Fresh air. A new perspective.</p>
+              </div>
+              <span class="tile-label">EXPLORE THE ALPS</span></a
+            >
+            <a class="experience-tile reveal" href="#destinations"
+              ><img
+                src="assets/images/beach.jpg"
+                width="900"
+                height="600"
+                alt="Turquoise ocean washing onto a sunlit sandy beach"
+                loading="lazy"
+              />
+              <div class="tile-content">
+                <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>
+                <h3>Coastal calm</h3>
+                <p>Let the everyday drift away.</p>
+              </div></a
+            >
+            <button
+              class="experience-tile culture-tile reveal"
+              data-guide="kyoto"
+              data-bs-toggle="modal"
+              data-bs-target="#travelGuide"
+            >
+              <div class="tile-content">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-culture" />
+                </svg>
+                <h3>A world of culture</h3>
+                <p>Meet a place through its stories.</p>
+                <span class="tile-label">FIND INSPIRATION IN KYOTO</span>
+              </div>
+              <span class="decorative-sun" aria-hidden="true">✳</span>
+            </button>
+            <button
+              class="experience-tile adventure-tile reveal"
+              data-guide="adventure"
+              data-bs-toggle="modal"
+              data-bs-target="#travelGuide"
+            >
+              <div class="tile-content">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-compass" />
+                </svg>
+                <h3>A little adventure</h3>
+                <p>Step outside your usual.</p>
+                <span class="tile-label">START WITH CURIOSITY</span>
+              </div>
+              <span class="contour-ring" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-section section-space" aria-labelledby="why-title">
+        <div class="container">
+          <div class="text-center reveal">
+            <p class="eyebrow">TRAVEL WELL. FEEL MORE.</p>
+            <h2 id="why-title">The Wanderly <em>way.</em></h2>
+            <p class="section-subtitle">
+              Good journeys begin with a little thoughtfulness.
+            </p>
+          </div>
+          <div class="row g-4 mt-4">
+            <div class="col-sm-6 col-lg-3">
+              <article class="feature reveal">
+                <span class="feature-icon"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-compass" /></svg
+                ></span>
+                <h3>Curiosity comes first</h3>
+                <p>
+                  Inspiration that goes beyond a checklist, with room for
+                  unexpected discoveries.
+                </p>
+              </article>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <article class="feature reveal">
+                <span class="feature-icon"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-heart" /></svg
+                ></span>
+                <h3>Closer to the place</h3>
+                <p>
+                  A love for local stories, neighborhood walks, and the details
+                  that make a place its own.
+                </p>
+              </article>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <article class="feature reveal">
+                <span class="feature-icon"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-leaf" /></svg
+                ></span>
+                <h3>A lighter footprint</h3>
+                <p>
+                  Stay a little longer. Tread a little lighter. Respect the
+                  places and people you meet.
+                </p>
+              </article>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <article class="feature reveal">
+                <span class="feature-icon"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-shield" /></svg
+                ></span>
+                <h3>Your pace, always</h3>
+                <p>
+                  Space to find your own kind of journey, whether it’s a winding
+                  trail or a quiet afternoon.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section-space about-section"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="container">
+          <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6 reveal">
+              <div class="about-image">
+                <img
+                  src="assets/images/dolomites.jpg"
+                  width="1000"
+                  height="667"
+                  alt="Wooden boat on an alpine lake beneath forested mountain peaks"
+                  loading="lazy"
+                />
+                <div class="image-caption">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-leaf" />
+                  </svg>
+                  Made for the moments in between.
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 about-copy reveal">
+              <p class="eyebrow">A LITTLE ABOUT US</p>
+              <h2 id="about-title">
+                More than places.<br /><em>A way of seeing.</em>
+              </h2>
+              <p>
+                We believe the best part of travel isn’t how far you go. It’s
+                how deeply you connect with a place — and how differently you
+                see the world when you come home.
+              </p>
+              <p>
+                Wanderly is a travel inspiration concept for people who prefer
+                meaningful moments to packed itineraries. A place to dream a
+                little, discover something new, and take the scenic route.
+              </p>
+              <div class="story-signoff">
+                <span class="signature">Stay curious.</span
+                ><span>THE WANDERLY PHILOSOPHY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="testimonials section-space"
+        id="testimonials"
+        aria-labelledby="testimonials-title"
+      >
+        <div class="container">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">MEMORIES, IN THEIR WORDS</p>
+              <h2 id="testimonials-title">The journey <em>stays.</em></h2>
+            </div>
+            <p>
+              Imagined journeys. Real wanderlust.<br /><span class="demo-label"
+                >Fictional reviews for this portfolio demonstration.</span
+              >
+            </p>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <figure class="review reveal">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>
+                  Somewhere between the mountain trails and the slow mornings, I
+                  remembered what it feels like to really switch off.
+                </blockquote>
+                <figcaption>
+                  <span class="avatar">AM</span
+                  ><span
+                    ><strong>Aisha M.</strong
+                    ><small>An alpine escape · Fictional traveler</small></span
+                  >
+                </figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="review reveal">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>
+                  It wasn’t the big sights I loved most. It was the little tea
+                  shop, the quiet garden, and getting wonderfully lost.
+                </blockquote>
+                <figcaption>
+                  <span class="avatar avatar-peach">JR</span
+                  ><span
+                    ><strong>James R.</strong
+                    ><small
+                      >Kyoto at a slower pace · Fictional traveler</small
+                    ></span
+                  >
+                </figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="review reveal">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <blockquote>
+                  A sunrise, a new trail, and no rush to be anywhere else.
+                  Exactly the kind of reset I didn’t know I needed.
+                </blockquote>
+                <figcaption>
+                  <span class="avatar avatar-sage">PK</span
+                  ><span
+                    ><strong>Priya K.</strong
+                    ><small
+                      >A Bali state of mind · Fictional traveler</small
+                    ></span
+                  >
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section" aria-labelledby="cta-title">
+        <div class="container cta-inner reveal">
+          <svg class="cta-compass icon" aria-hidden="true">
+            <use href="#i-compass" />
+          </svg>
+          <p class="eyebrow light">YOUR NEXT CHAPTER IS OUT THERE</p>
+          <h2 id="cta-title">
+            A little less someday.<br />A little more <em>let’s go.</em>
+          </h2>
+          <p>
+            Start with a place. Follow your curiosity. See where it takes you.
+          </p>
+          <a class="btn btn-peach" href="#destinations"
+            >Find your next adventure
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-compass" /></svg></a
+          ><span class="cta-decoration" aria-hidden="true"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-4 footer-top">
+          <div class="col-lg-5">
+            <a href="#home" class="brand footer-brand"
+              >wanderly<span class="brand-dot">.</span></a
+            >
+            <p>For the places you’ll go.<br />And the person you’ll become.</p>
+          </div>
+          <div class="col-6 col-lg-3 offset-lg-1">
+            <h3>Let’s explore</h3>
+            <ul>
+              <li><a href="#destinations">Our destinations</a></li>
+              <li><a href="#experiences">Find your experience</a></li>
+              <li><a href="#about">The Wanderly story</a></li>
+              <li><a href="#testimonials">Travel stories</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-3">
+            <h3>A thoughtful journey</h3>
+            <p>Leave only footprints.<br />Take home a new perspective.</p>
+            <a
+              class="credits-link"
+              href="https://unsplash.com/license"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Photography via Unsplash<span class="visually-hidden">
+                (license, opens a new tab)</span
+              ></a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Cognifyz Internship · Task 3 · Frontend concept</span
+          ><a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap manages the dialog focus trap, Escape key, and focus restoration. -->
+    <div
+      class="modal fade"
+      id="travelGuide"
+      tabindex="-1"
+      aria-labelledby="guideTitle"
+      aria-describedby="guideDescription"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <p class="eyebrow mb-0">YOUR NEXT CHAPTER</p>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close travel inspiration"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <h2 id="guideTitle">Travel inspiration</h2>
+            <p id="guideDescription"></p>
+            <h3 class="guide-subtitle">Make room for</h3>
+            <ul id="guideIdeas"></ul>
+            <p class="guide-note">
+              An inspiration guide for a fictional travel brand. Check current
+              local guidance, access rules, and conditions before planning a
+              visit.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-teal" data-bs-dismiss="modal">
+              Keep exploring
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
