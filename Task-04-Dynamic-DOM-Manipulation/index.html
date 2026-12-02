@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7C3AED">
+  <meta name="description" content="SecureFlow: an interactive frontend registration demonstration using fictional data.">
+  <title>Welcome | SecureFlow</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="brand" href="#/welcome"><span class="brand-mark" aria-hidden="true">S</span>SecureFlow<span class="brand-period">.</span></a>
+    <span class="demo-badge">Frontend demonstration</span>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Registration journey">
+      <div><p class="eyebrow">A BETTER BEGINNING</p><h2>Your next chapter.<br>A few simple steps.</h2><p class="sidebar-copy">A thoughtful registration experience, built around you.</p></div>
+      <ol class="steps">
+        <li data-step="welcome"><span class="step-number">01</span><div><strong>Welcome aboard</strong><span>A quick introduction</span></div></li>
+        <li data-step="register"><span class="step-number">02</span><div><strong>Your account</strong><span>Make it your own</span></div></li>
+        <li data-step="review"><span class="step-number">03</span><div><strong>Review details</strong><span>One final look</span></div></li>
+        <li data-step="success"><span class="step-number">04</span><div><strong>All set</strong><span>Ready for what's next</span></div></li>
+      </ol>
+      <div class="privacy-note"><span aria-hidden="true">◇</span><div><strong>Your privacy comes first</strong><p>Demo only. Use fictional details. Nothing is sent or saved.</p></div></div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <footer class="footer">SecureFlow — Account Registration Demo</footer>
+  <p id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>

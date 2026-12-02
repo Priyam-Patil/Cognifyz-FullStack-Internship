@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Heading on page",
+    "foreground": "#1E1B4B",
+    "background": "#F8F7FC",
+    "ratio": 15.0,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Secondary on white",
+    "foreground": "#64748B",
+    "background": "#FFFFFF",
+    "ratio": 4.76,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Secondary on tinted page",
+    "foreground": "#5C6C82",
+    "background": "#F8F7FC",
+    "ratio": 5.02,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Inactive journey on sidebar",
+    "foreground": "#5C6C82",
+    "background": "#F4F1FB",
+    "ratio": 4.8,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Primary button text",
+    "foreground": "#FFFFFF",
+    "background": "#7C3AED",
+    "ratio": 5.7,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Hover button text",
+    "foreground": "#FFFFFF",
+    "background": "#6D28D9",
+    "ratio": 7.1,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Violet on lavender",
+    "foreground": "#7C3AED",
+    "background": "#F3E8FF",
+    "ratio": 4.83,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Success on badge",
+    "foreground": "#047857",
+    "background": "#EDF6F0",
+    "ratio": 4.97,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Success checklist on page",
+    "foreground": "#047857",
+    "background": "#F8F7FC",
+    "ratio": 5.14,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Warning strength label",
+    "foreground": "#B45309",
+    "background": "#FFFFFF",
+    "ratio": 5.02,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Error on pale error",
+    "foreground": "#DC2626",
+    "background": "#FFF7F7",
+    "ratio": 4.58,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Placeholder on white",
+    "foreground": "#64748B",
+    "background": "#FFFFFF",
+    "ratio": 4.76,
+    "threshold": 4.5,
+    "passed": true
+  },
+  {
+    "name": "Input boundary on white",
+    "foreground": "#8995A7",
+    "background": "#FFFFFF",
+    "ratio": 3.03,
+    "threshold": 3,
+    "passed": true
+  },
+  {
+    "name": "Focus ring on page",
+    "foreground": "#7C3AED",
+    "background": "#F8F7FC",
+    "ratio": 5.35,
+    "threshold": 3,
+    "passed": true
+  }
+]

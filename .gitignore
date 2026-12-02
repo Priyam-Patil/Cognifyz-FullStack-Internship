@@ -22,11 +22,12 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Include only completed internship projects (Tasks 01, 02, and 03).
+# Include only completed internship projects (Tasks 01–04).
 /Task-*/
 !/Task-01-Basic-Server-Interaction/
 !/Task-02-Form-Validation/
 !/Task-03-Responsive-Design/
+!/Task-04-Dynamic-DOM-Manipulation/
 
 # Local-only development tools and caches
 .local/

@@ -1,0 +1,122 @@
+[
+  {
+    "footerAfterMain": true,
+    "scroll": 1425,
+    "view": "register",
+    "width": 1440
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 1009,
+    "view": "register",
+    "width": 1024
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 753,
+    "view": "register",
+    "width": 768
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 375,
+    "view": "register",
+    "width": 390
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 305,
+    "view": "register",
+    "width": 320
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 1440,
+    "view": "review",
+    "width": 1440
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 1024,
+    "view": "review",
+    "width": 1024
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 768,
+    "view": "review",
+    "width": 768
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 375,
+    "view": "review",
+    "width": 390
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 305,
+    "view": "review",
+    "width": 320
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 1440,
+    "view": "success",
+    "width": 1440
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 1024,
+    "view": "success",
+    "width": 1024
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 768,
+    "view": "success",
+    "width": 768
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 390,
+    "view": "success",
+    "width": 390
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 320,
+    "view": "success",
+    "width": 320
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 1440,
+    "view": "welcome",
+    "width": 1440
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 1024,
+    "view": "welcome",
+    "width": 1024
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 768,
+    "view": "welcome",
+    "width": 768
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 390,
+    "view": "welcome",
+    "width": 390
+  },
+  {
+    "footerAfterMain": true,
+    "scroll": 305,
+    "view": "welcome",
+    "width": 320
+  }
+]

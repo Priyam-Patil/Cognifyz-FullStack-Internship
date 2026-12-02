@@ -4,7 +4,7 @@ A collection of practical projects completed during my Full Stack Development In
 
 ## Internship progress
 
-**3 out of 5 tasks completed.** Tasks 4 and 5 are not included in this repository.
+**4 out of 5 tasks completed.** Task 5 is not included in this repository.
 
 ## Completed projects
 
@@ -13,6 +13,7 @@ A collection of practical projects completed during my Full Stack Development In
 | [Task 01](Task-01-Basic-Server-Interaction/) | Student Registration System | HTML5, CSS3, Node.js, Express.js, EJS | Completed |
 | [Task 02](Task-02-Form-Validation/) | Gather — Event Registration System | HTML5, CSS3, Vanilla JavaScript, Node.js, Express.js, EJS, in-memory storage | Completed |
 | [Task 03](Task-03-Responsive-Design/) | Wanderly — Travel & Tourism Website | HTML5, CSS3, Bootstrap 5.3.8, Vanilla JavaScript | Completed |
+| [Task 04](Task-04-Dynamic-DOM-Manipulation/) | SecureFlow — Interactive Account Registration System | HTML5, CSS3, Vanilla JavaScript | Completed |
 
 ### Task 01: HTML Structure and Basic Server Interaction
 
@@ -39,6 +40,23 @@ Bootstrap 5 supplies responsive containers, rows, columns, utilities, navbar col
 All travel images and Bootstrap assets are stored locally. Image credits and Bootstrap's MIT license are preserved. The project has no backend, database, booking, or payment functionality. The unnecessary footer copyright line and generic social-platform placeholder links have been removed.
 
 Rendered-browser checks cover 1440px, 1024px, 768px, 390px, and 320px. Navigation, CTAs, all guide triggers, modal closing, asset loading, horizontal overflow, console errors, and automated accessibility were checked. See the [Task 03 README](Task-03-Responsive-Design/README.md), [implementation guide](Task-03-Responsive-Design/docs/implementation-guide.md), and [actual testing results and screenshots](Task-03-Responsive-Design/docs/testing-results.md).
+
+### Task 04: Complex Form Validation and Dynamic DOM Manipulation
+
+SecureFlow is a frontend-only account registration demonstration with welcome, registration, profile review, confirmation and invalid-route views. Its light violet interface includes live field validation, four password-strength states, a dynamic requirements checklist, show/hide controls, accessible validation feedback and field-completion progress.
+
+Vanilla JavaScript handles safe DOM updates, temporary profile state and guarded hash-based routing without full page reloads. Passwords are cleared after validation, never displayed in review and never persisted. Use fictional details only; no real account is created and no submitted data is transmitted.
+
+See the [Task 04 README](Task-04-Dynamic-DOM-Manipulation/README.md), [implementation and demonstration guide](Task-04-Dynamic-DOM-Manipulation/IMPLEMENTATION_GUIDE.md), and [actual testing report](Task-04-Dynamic-DOM-Manipulation/TESTING_REPORT.md). The project includes 43 automated tests, accessibility results, measured contrast checks and screenshots at five viewport widths.
+
+## Run Task 04 locally
+
+```sh
+cd Task-04-Dynamic-DOM-Manipulation
+python -m http.server 4173 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:4173 and stop the server with Ctrl+C. No installation or build is required. Run `npm test` with Node.js to execute the validation and routing tests. The project has not been deployed.
 
 ## Run Task 03 locally
 
@@ -120,6 +138,17 @@ Cognifyz-FullStack-Internship/
 │   ├── package-lock.json
 │   ├── README.md
 │   └── server.js
+├── Task-04-Dynamic-DOM-Manipulation/
+│   ├── index.html
+│   ├── css/styles.css
+│   ├── js/
+│   ├── assets/favicon.svg
+│   ├── tests/validation.test.js
+│   ├── docs/screenshots/
+│   ├── package.json
+│   ├── README.md
+│   ├── IMPLEMENTATION_GUIDE.md
+│   └── TESTING_REPORT.md
 └── Task-03-Responsive-Design/
     ├── .gitignore
     ├── index.html
@@ -135,7 +164,7 @@ Cognifyz-FullStack-Internship/
         └── screenshots/
 ```
 
-Only completed Tasks 01, 02, and 03 are included. Dependencies, `.local/` development tools, environment secrets, caches, logs, generated build output, and unfinished task folders are excluded from Git. Each project keeps its own setup instructions; server-based projects include their dependency lockfiles.
+Only completed Tasks 01, 02, 03, and 04 are included. Dependencies, `.local/` development tools, environment secrets, caches, logs, generated build output, and unfinished task folders are excluded from Git. Each project keeps its own setup instructions; server-based projects include their dependency lockfiles.
 
 ## Author
 

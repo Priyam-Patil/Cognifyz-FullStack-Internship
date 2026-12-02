@@ -1,0 +1,88 @@
+[
+  {
+    "label": "final welcome desktop",
+    "version": "4.14.1",
+    "route": "#/welcome",
+    "violations": [],
+    "passes": 37,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "label": "final registration desktop",
+    "version": "4.14.1",
+    "route": "#/register",
+    "violations": [],
+    "passes": 43,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "label": "final terms dialog",
+    "version": "4.14.1",
+    "route": "#/register",
+    "violations": [],
+    "passes": 17,
+    "incomplete": []
+  },
+  {
+    "label": "final review desktop",
+    "version": "4.14.1",
+    "route": "#/review",
+    "violations": [],
+    "passes": 39,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "label": "final success desktop",
+    "version": "4.14.1",
+    "route": "#/success",
+    "violations": [],
+    "passes": 37,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "label": "final registration errors desktop",
+    "version": "4.14.1",
+    "route": "#/register",
+    "violations": [],
+    "passes": 43,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "label": "final registration errors mobile",
+    "version": "4.14.1",
+    "route": "#/register",
+    "violations": [],
+    "passes": 43,
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "label": "final terms dialog mobile",
+    "version": "4.14.1",
+    "route": "#/register",
+    "violations": [],
+    "passes": 17,
+    "incomplete": []
+  },
+  {
+    "label": "final fallback",
+    "version": "4.14.1",
+    "route": "#/missing",
+    "violations": [],
+    "passes": 37,
+    "incomplete": [
+      "color-contrast"
+    ]
+  }
+]
