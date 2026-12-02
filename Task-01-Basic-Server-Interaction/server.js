@@ -15,14 +15,13 @@ app.disable('x-powered-by');
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// Parse HTML form submissions and serve the external stylesheet.
-app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
-// Submitted personal details should not be cached by the browser.
+// Apply before parsing so rejected submissions also remain uncached.
 app.use((req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 });
+app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
 app.get('/', (req, res) => {
   res.render('register', { title: 'Student registration', courses, student: {}, errors: {} });
@@ -58,7 +57,6 @@ app.post('/register', (req, res) => {
     return res.status(422).render('register', { title: 'Check your details', courses, student, errors });
   }
 
-  // EJS renders the submitted details directly; no database or storage is used.
   return res.render('confirmation', { title: 'Registration received', student });
 });
 
@@ -68,9 +66,15 @@ app.use((req, res) => {
 
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
-  const status = error.status === 413 ? 413 : error.status === 400 ? 400 : 500;
+  const status = [400, 413, 415].includes(error.status) ? error.status : 500;
+  const errorTitles = {
+    400: 'Invalid submission',
+    413: 'Submission too large',
+    415: 'Unsupported form encoding',
+    500: 'Something went wrong'
+  };
   res.status(status).render('message', {
-    title: status === 413 ? 'Submission too large' : status === 400 ? 'Invalid submission' : 'Something went wrong',
+    title: errorTitles[status],
     message: 'We could not process this request. Please return to the form and try again.'
   });
 });

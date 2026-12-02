@@ -85,5 +85,58 @@ test('external CSS is served and missing pages return a helpful 404', async () =
 test('oversized submissions return 413 with a rendered error page', async () => {
   const response = await submit({ ...validStudent, fullName: 'a'.repeat(11000) });
   assert.equal(response.status, 413);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.match(await response.text(), /Submission too large/);
+});
+
+test('unsupported form encoding returns 415 rather than a server error', async () => {
+  const response = await fetch(`${baseUrl}/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=shift_jis' },
+    body: 'fullName=Alex'
+  });
+  assert.equal(response.status, 415);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.match(await response.text(), /Unsupported form encoding/);
+});
+
+test('malformed compressed form bodies return an uncached 400 page', async () => {
+  const response = await fetch(`${baseUrl}/register`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'Content-Encoding': 'gzip'
+    },
+    body: 'not a gzip stream'
+  });
+  assert.equal(response.status, 400);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.match(await response.text(), /Invalid submission/);
+});
+
+test('validation preserves all entered fields and the selected course', async () => {
+  const response = await submit({ ...validStudent, fullName: 'A' });
+  const html = await response.text();
+  assert.equal(response.status, 422);
+  assert.match(html, /Enter your full name/);
+  assert.match(html, /value="A"/);
+  assert.match(html, /value="alex@example.com"/);
+  assert.match(html, /value="\+91 98765 43210"/);
+  assert.match(html, /value="Full Stack Development" selected/);
+});
+
+test('surrounding whitespace is trimmed before rendering confirmation', async () => {
+  const response = await submit(Object.fromEntries(
+    Object.entries(validStudent).map(([key, value]) => [key, `  ${value}  `])
+  ));
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /<dd>Alex Morgan<\/dd>/);
+});
+
+test('GET /register is a 404 and the return link opens a fresh form', async () => {
+  assert.equal((await fetch(`${baseUrl}/register`)).status, 404);
+  const response = await fetch(baseUrl);
+  const html = await response.text();
+  assert.match(html, /name="fullName"[^>]*value=""/);
+  assert.equal(response.headers.get('x-powered-by'), null);
 });

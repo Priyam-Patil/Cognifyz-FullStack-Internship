@@ -89,6 +89,18 @@ This is **server-side rendering**: the browser receives complete HTML from EJS. 
 - All user-submitted values use **`<%= value %>`**, which HTML-escapes output. **`<%- include(...) %>`** is used only to insert developer-controlled partial templates.
 - The request body has a 10 KB limit. Personal-detail responses use `Cache-Control: no-store`.
 
+| Request | Status | Result |
+| --- | --- | --- |
+| `GET /` | 200 | Registration form |
+| `POST /register` with valid fields | 200 | Confirmation page |
+| `POST /register` with invalid or missing fields | 422 | Form with errors and retained values |
+| Oversized form body | 413 | Submission-too-large page |
+| Unsupported form charset or content encoding | 415 | Unsupported-encoding page |
+| Malformed request body | 400 | Invalid-submission page |
+| Unknown route, including `GET /register` | 404 | Page-not-found screen with a return link |
+
+Unexpected server errors return a generic 500 page. Parser error pages also use `Cache-Control: no-store`.
+
 The confirmation is rendered directly from POST data. Refreshing it may ask the browser to resubmit. That is expected for this simple, stateless demonstration. This project does not include accounts, persistence, or production enrollment processing.
 
 ## Testing
@@ -97,16 +109,7 @@ The confirmation is rendered directly from POST data. Refreshing it may ask the 
 npm test
 ```
 
-The tests start a temporary local HTTP server on a free port and check the rendered form, successful registration, validation errors, retained input, empty and repeated fields, escaped HTML, external CSS, a 404 page, and an oversized request. They shut down their server when complete.
-
-### Verification performed
-
-- All 7 HTTP integration tests passed during implementation.
-- `npm start` successfully launched the application on port 3000.
-- Browser submission displayed all four submitted values on the confirmation page; the return button opened a fresh form.
-- Empty-form submission triggered native browser validation.
-- Visually inspected desktop, 820 px tablet, and 390 px mobile layouts. Mobile and tablet checks showed no horizontal document overflow. A missing space in the mobile heading was found, fixed, and rechecked.
-- The dependency installation audit reported no vulnerabilities at installation time.
+The tests start a temporary local HTTP server on a free port and check the rendered form, successful registration, validation errors, all retained fields and the selected course, whitespace trimming, empty and repeated fields, escaped HTML, external CSS, missing routes, oversized requests, unsupported encodings, and cache headers. They shut down their server when complete.
 
 To demonstrate manually:
 
@@ -116,6 +119,14 @@ To demonstrate manually:
 4. Submit missing or invalid values to see browser validation. The automated tests independently exercise server validation.
 5. Resize the browser to desktop, tablet, and mobile widths; check that fields and buttons remain readable and usable.
 
+### Review verification
+
+- All 12 automated HTTP integration tests passed.
+- Browser checks verified required fields, server validation with retained values, successful registration, escaped script-like text, the return button, and 404 recovery.
+- Desktop (1440 px), laptop (1024 px), tablet (768 px), and mobile (390 px and 320 px) layouts were visually checked without horizontal document overflow. Keyboard focus remained visible.
+- Browser console checks reported no warnings or errors. Request logs showed successful page and stylesheet loads (200/304), the expected invalid-submission response (422), and the deliberately tested missing-page response (404).
+- The local review server was stopped after testing.
+
 ## Official Task 1 checklist
 
 - [x] HTML structure with forms for user input.
@@ -124,7 +135,3 @@ To demonstrate manually:
 - [x] Dynamic HTML generated with EJS on both form and confirmation pages.
 
 This project implements Task 1 only. It uses no React, database, or unnecessary frontend framework.
-
-## Explain it in your internship demonstration
-
-“My project uses Express to receive HTTP requests and EJS to render HTML on the server. The GET route displays a form. The POST route reads and validates the submitted body, then passes a student object to the confirmation template. I use escaped EJS expressions to safely display user input. CSS handles the responsive layout, so the whole interaction works without client-side JavaScript or a database.”
