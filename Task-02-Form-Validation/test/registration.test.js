@@ -2,6 +2,9 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { createApp } = require('../server');
 const { validateRegistration } = require('../lib/validation');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
 
 const valid = { fullName: 'Alex Morgan', email: 'alex@example.com', phone: '+91 98765 43210', age: '22', event: 'web-workshop', mode: 'in-person', terms: 'accepted' };
 
@@ -212,6 +215,83 @@ test('refreshing confirmations does not create extra registrations or reveal con
       assert.doesNotMatch(html, /alex@example.com|98765 43210/);
       assert.match(html, /<strong>1<\/strong>/);
       assert.equal(confirmation.headers.get('cache-control'), 'no-store');
+    }
+  });
+});
+
+// Run the actual inline script with small DOM substitutes; browser checks cover layout.
+function createClientForm() {
+  const values = {};
+  const listeners = {};
+  const nodes = {};
+  const inputs = Object.fromEntries(Object.keys(valid).map(name => [name, {
+    name, attributes: {}, setAttribute(key, value) { this.attributes[key] = value; },
+    focus() { nodes.focused = name; }
+  }]));
+  const form = {
+    elements: { event: { options: [{ value: '' }, { value: 'web-workshop' }, { value: 'tech-talk' }, { value: 'design-lab' }] } },
+    addEventListener(name, handler) { listeners[name] = handler; },
+    querySelectorAll(selector) {
+      if (selector === '[aria-invalid="true"]') return [];
+      return [inputs[selector.match(/name="([^"]+)"/)[1]]];
+    },
+    querySelector(selector) { return this.querySelectorAll(selector)[0]; }
+  };
+  nodes['registration-form'] = form;
+  nodes['error-summary'] = { hidden: true };
+  for (const field of Object.keys(valid)) {
+    nodes[`${field}-error`] = { textContent: '' };
+    nodes[`${field}-status`] = { textContent: '' };
+  }
+  const template = readFileSync(path.join(__dirname, '../views/register.ejs'), 'utf8');
+  const script = template.match(/<script>([\s\S]*?)<\/script>/)[1];
+  vm.runInNewContext(script, {
+    document: { getElementById: id => nodes[id] },
+    FormData: class { get(name) { return values[name] || null; } }
+  });
+  return { values, listeners, nodes, inputs };
+}
+
+test('inline validation reports only edited fields before the first submission and clears corrected errors', () => {
+  const { values, listeners, nodes, inputs } = createClientForm();
+  values.email = 'alex@example..com';
+  listeners.input({ target: { name: 'email' } });
+  assert.match(nodes['email-error'].textContent, /valid email/);
+  assert.equal(inputs.email.attributes['aria-invalid'], 'true');
+  assert.equal(nodes['fullName-error'].textContent, '');
+  assert.equal(nodes['error-summary'].hidden, true);
+  values.email = 'alex@example.com';
+  listeners.input({ target: { name: 'email' } });
+  assert.equal(nodes['email-error'].textContent, '');
+  assert.equal(nodes['email-status'].textContent, '✓ Looks good');
+  assert.equal(inputs.email.attributes['aria-invalid'], 'false');
+  values.email = '';
+  listeners.focusout({ target: { name: 'email' } });
+  assert.match(nodes['email-error'].textContent, /valid email/);
+  assert.equal(nodes['email-status'].textContent, '');
+});
+
+test('inline submission checks all seven fields, focuses the first error and allows corrected data', () => {
+  const { values, listeners, nodes } = createClientForm();
+  let prevented = false;
+  listeners.submit({ preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(nodes.focused, 'fullName');
+  assert.equal(nodes['error-summary'].hidden, false);
+  for (const field of Object.keys(valid)) assert.notEqual(nodes[`${field}-error`].textContent, '');
+  Object.assign(values, valid);
+  listeners.change({ target: { name: 'terms' } });
+  assert.equal(nodes['error-summary'].hidden, true);
+  listeners.submit({ preventDefault() { assert.fail('Valid form must submit'); } });
+});
+
+test('every rendered page uses only the requested minimal footer', async () => {
+  await withServer(async ({ base, post }) => {
+    const registration = await post(valid);
+    for (const route of ['/', '/participants', registration.headers.get('location'), '/missing', '/success/expired']) {
+      const html = await (await fetch(base + route)).text();
+      const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)[1].trim();
+      assert.equal(footer, 'Gather — Event Registration System');
     }
   });
 });

@@ -48,41 +48,46 @@
       <form action="/register" method="post" id="registration-form" novalidate>
         <div class="field">
           <label for="fullName">Full name</label>
-          <input id="fullName" name="fullName" autocomplete="name" placeholder="e.g. Alex Morgan" maxlength="80" required value="<%= values.fullName || '' %>" aria-describedby="fullName-error" aria-invalid="<%= !!errors.fullName %>">
+          <input id="fullName" name="fullName" autocomplete="name" placeholder="e.g. Alex Morgan" maxlength="80" required value="<%= values.fullName || '' %>" aria-describedby="fullName-error fullName-status" aria-invalid="<%= !!errors.fullName %>">
           <p class="field-error" id="fullName-error"><%= errors.fullName || '' %></p>
+          <p class="field-status" id="fullName-status" role="status" aria-live="polite"></p>
         </div>
         <div class="field">
           <label for="email">Email address</label>
-          <input type="email" id="email" name="email" autocomplete="email" placeholder="alex@example.com" maxlength="254" required value="<%= values.email || '' %>" aria-describedby="email-error" aria-invalid="<%= !!errors.email %>">
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="alex@example.com" maxlength="254" required value="<%= values.email || '' %>" aria-describedby="email-error email-status" aria-invalid="<%= !!errors.email %>">
           <p class="field-error" id="email-error"><%= errors.email || '' %></p>
+          <p class="field-status" id="email-status" role="status" aria-live="polite"></p>
         </div>
         <div class="form-row">
           <div class="field">
             <label for="phone">Phone number</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210" maxlength="30" required value="<%= values.phone || '' %>" aria-describedby="phone-hint phone-error" aria-invalid="<%= !!errors.phone %>">
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210" maxlength="30" required value="<%= values.phone || '' %>" aria-describedby="phone-hint phone-error phone-status" aria-invalid="<%= !!errors.phone %>">
             <span class="field-hint" id="phone-hint">10–15 digits, including country code if used.</span>
             <p class="field-error" id="phone-error"><%= errors.phone || '' %></p>
+            <p class="field-status" id="phone-status" role="status" aria-live="polite"></p>
           </div>
           <div class="field age-field">
             <label for="age">Age</label>
-            <input type="number" id="age" name="age" min="16" max="100" step="1" inputmode="numeric" placeholder="18" required value="<%= values.age || '' %>" aria-describedby="age-hint age-error" aria-invalid="<%= !!errors.age %>">
+            <input type="number" id="age" name="age" min="16" max="100" step="1" inputmode="numeric" placeholder="18" required value="<%= values.age || '' %>" aria-describedby="age-hint age-error age-status" aria-invalid="<%= !!errors.age %>">
             <span class="field-hint" id="age-hint">Ages 16–100.</span>
             <p class="field-error" id="age-error"><%= errors.age || '' %></p>
+            <p class="field-status" id="age-status" role="status" aria-live="polite"></p>
           </div>
         </div>
         <div class="field">
           <label for="event">Choose your event</label>
-          <select id="event" name="event" required aria-describedby="event-error" aria-invalid="<%= !!errors.event %>">
+          <select id="event" name="event" required aria-describedby="event-error event-status" aria-invalid="<%= !!errors.event %>">
             <option value="">Select an experience</option>
             <% events.forEach(event => { %><option value="<%= event.id %>" <%= values.event === event.id ? 'selected' : '' %>><%= event.name %></option>
           <% }) %></select>
           <p class="field-error" id="event-error"><%= errors.event || '' %></p>
+          <p class="field-status" id="event-status" role="status" aria-live="polite"></p>
         </div>
-        <fieldset class="field mode-field" aria-describedby="mode-error">
+        <fieldset class="field mode-field" aria-describedby="mode-error mode-status">
           <legend>How will you join?</legend>
           <div class="mode-options">
             <label class="mode-option">
-              <input type="radio" name="mode" value="in-person" required <%= values.mode === 'in-person' ? 'checked' : '' %> aria-describedby="mode-error" aria-invalid="<%= !!errors.mode %>">
+              <input type="radio" name="mode" value="in-person" required <%= values.mode === 'in-person' ? 'checked' : '' %> aria-describedby="mode-error mode-status" aria-invalid="<%= !!errors.mode %>">
               <span>
                 <strong>In person</strong>
                 <small>Be part of the room</small>
@@ -90,7 +95,7 @@
               <span class="mode-symbol" aria-hidden="true">⌂</span>
             </label>
             <label class="mode-option">
-              <input type="radio" name="mode" value="online" required <%= values.mode === 'online' ? 'checked' : '' %> aria-describedby="mode-error" aria-invalid="<%= !!errors.mode %>">
+              <input type="radio" name="mode" value="online" required <%= values.mode === 'online' ? 'checked' : '' %> aria-describedby="mode-error mode-status" aria-invalid="<%= !!errors.mode %>">
               <span>
                 <strong>Online</strong>
                 <small>Join from anywhere</small>
@@ -99,13 +104,15 @@
             </label>
           </div>
           <p class="field-error" id="mode-error"><%= errors.mode || '' %></p>
+          <p class="field-status" id="mode-status" role="status" aria-live="polite"></p>
         </fieldset>
         <div class="terms-field">
           <label>
-            <input type="checkbox" id="terms" name="terms" value="accepted" required <%= values.terms === 'accepted' ? 'checked' : '' %> aria-describedby="terms-error" aria-invalid="<%= !!errors.terms %>">
+            <input type="checkbox" id="terms" name="terms" value="accepted" required <%= values.terms === 'accepted' ? 'checked' : '' %> aria-describedby="terms-error terms-status" aria-invalid="<%= !!errors.terms %>">
             <span>I accept the registration terms: use fictional details, be respectful, and understand that this demo does not book a real event.</span>
           </label>
           <p class="field-error" id="terms-error"><%= errors.terms || '' %></p>
+          <p class="field-status" id="terms-status" role="status" aria-live="polite"></p>
         </div>
         <button class="button primary submit-button" type="submit" style="width: 100%;">Confirm registration</button>
       </form>
@@ -125,6 +132,9 @@
   // Client feedback is independent of the server's submission checks.
   const form = document.getElementById('registration-form');
   const summary = document.getElementById('error-summary');
+  const fields = ['fullName', 'email', 'phone', 'age', 'event', 'mode', 'terms'];
+  const touched = new Set(Array.from(form.querySelectorAll('[aria-invalid="true"]'), input => input.name));
+  let submitted = !summary.hidden;
   function isValidEmail(email) {
     if (email.length > 254) return false;
     const parts = email.split('@');
@@ -148,22 +158,35 @@
     if (!Array.from(form.elements.event.options).some(option => option.value && option.value === value('event'))) errors.event = 'Choose an event from the list.';
     if (!['in-person', 'online'].includes(value('mode'))) errors.mode = 'Choose in-person or online participation.';
     if (value('terms') !== 'accepted') errors.terms = 'Accept the registration terms to continue.';
-    for (const name of ['fullName', 'email', 'phone', 'age', 'event', 'mode', 'terms']) {
-      document.getElementById(name + '-error').textContent = errors[name] || '';
-      form.querySelectorAll('[name="' + name + '"]').forEach(input => input.setAttribute('aria-invalid', String(Boolean(errors[name]))));
+    for (const name of fields) {
+      const showFeedback = submitted || touched.has(name);
+      const invalid = showFeedback && Boolean(errors[name]);
+      document.getElementById(name + '-error').textContent = invalid ? errors[name] : '';
+      document.getElementById(name + '-status').textContent = showFeedback && !errors[name] ? '✓ Looks good' : '';
+      form.querySelectorAll('[name="' + name + '"]').forEach(input => {
+        input.setAttribute('aria-invalid', String(invalid));
+        input.setAttribute('data-valid', String(showFeedback && !errors[name]));
+      });
     }
-    summary.hidden = Object.keys(errors).length === 0;
+    summary.hidden = !submitted || Object.keys(errors).length === 0;
     return errors;
   }
   form.addEventListener('submit', event => {
+    submitted = true;
     const errors = validateForm();
     if (Object.keys(errors).length) {
       event.preventDefault();
       form.querySelector('[name="' + Object.keys(errors)[0] + '"]').focus();
     }
   });
-  form.addEventListener('input', () => { if (!summary.hidden) validateForm(); });
-  form.addEventListener('change', () => { if (!summary.hidden) validateForm(); });
+  function updateFeedback(event) {
+    if (!fields.includes(event.target.name)) return;
+    touched.add(event.target.name);
+    validateForm();
+  }
+  form.addEventListener('input', updateFeedback);
+  form.addEventListener('change', updateFeedback);
+  form.addEventListener('focusout', updateFeedback);
   if (!summary.hidden) summary.focus();
 </script>
 <%- include('partials/footer') %>
