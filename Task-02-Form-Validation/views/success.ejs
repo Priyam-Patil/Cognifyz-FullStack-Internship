@@ -1,31 +1,32 @@
-<%- include('partials/header', { title: 'Registration confirmed' }) %><main id="main" class="container result-page">
-<section class="result-card">
-<div class="success-icon" aria-hidden="true">✓</div>
-<span class="eyebrow">YOU’RE ON THE LIST</span>
-<h1>See you there,<br><%= registration.fullName %><span class="blue">.</span>
-</h1>
-<p>Your demo registration has been saved successfully.</p>
-<dl class="confirmation-details">
-<div>
-<dt>Event</dt>
-<dd><%= selectedEvent.name %></dd>
-</div>
-<div>
-<dt>When</dt>
-<dd><%= selectedEvent.date %> · <%= selectedEvent.time %></dd>
-</div>
-<div>
-<dt>Participation</dt>
-<dd><%= registration.mode === 'online' ? 'Online · demo link is not provided' : 'In person · ' + selectedEvent.venue %></dd>
-</div>
-</dl>
-<div class="success-count">
-<strong><%= totalRegistrations %></strong> successful registrations this session</div>
-<p class="result-note">This is a demo confirmation, not a real booking. Data and this confirmation expire when the server restarts. No confirmation email is sent.</p>
-<div class="result-actions">
-<a href="/participants" class="button primary">View demo participants</a>
-<a href="/" class="button secondary">Register again</a>
-</div>
-</section>
+<%- include('partials/header', { title: 'Registration confirmed' }) %>
+<main id="main" class="container result-page">
+  <section class="result-card">
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <span class="eyebrow">YOU’RE ON THE LIST</span>
+    <h1>See you there,<br><%= registration.fullName %><span class="blue">.</span>
+    </h1>
+    <p>Your demo registration has been saved successfully.</p>
+    <dl class="confirmation-details">
+      <div>
+        <dt>Event</dt>
+        <dd><%= selectedEvent.name %></dd>
+      </div>
+      <div>
+        <dt>When</dt>
+        <dd><%= selectedEvent.date %> · <%= selectedEvent.time %></dd>
+      </div>
+      <div>
+        <dt>Participation</dt>
+        <dd><%= registration.mode === 'online' ? 'Online · demo link is not provided' : 'In person · ' + selectedEvent.venue %></dd>
+      </div>
+    </dl>
+    <div class="success-count">
+      <strong><%= totalRegistrations %></strong> successful registrations this session</div>
+    <p class="result-note">This is a demo confirmation, not a real booking. Data and this confirmation expire when the server restarts. No confirmation email is sent.</p>
+    <div class="result-actions">
+      <a href="/participants" class="button primary">View demo participants</a>
+      <a href="/" class="button secondary">Register again</a>
+    </div>
+  </section>
 </main>
 <%- include('partials/footer') %>

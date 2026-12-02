@@ -15,13 +15,6 @@ npm start
 
 Open http://127.0.0.1:3002 (or http://localhost:3002). Port 3002 keeps this project separate from other local projects that may use 3000. Stop with `Ctrl+C`. `npm install` can be used for the first installation; `npm ci` installs the exact versions in the committed lockfile. To restart automatically while editing, use `npm run dev`.
 
-To use another port in PowerShell:
-
-```powershell
-$env:PORT = '3001'
-npm start
-```
-
 ## Project structure
 
 ```text
@@ -31,7 +24,8 @@ Task-02-Form-Validation/
 ├── lib/
 │   └── validation.js
 ├── public/
-│   └── css/styles.css
+│   ├── css/styles.css
+│   └── favicon.svg
 ├── test/
 │   └── registration.test.js
 ├── views/
@@ -67,7 +61,7 @@ The array and confirmation URLs disappear when the server restarts. Nothing is s
 | Field | Accepted input |
 | --- | --- |
 | Full name | 2–80 characters; Unicode letters/marks, spaces, apostrophes, periods and hyphens; at least one letter |
-| Email | Up to 254 characters, no whitespace, one `@`, and a dotted domain; basic format check, not mailbox verification |
+| Email | Up to 254 characters; unquoted ASCII local part up to 64 characters, no leading/trailing or consecutive dots; dotted domain with 1–63 character alphanumeric/hyphen labels, no leading/trailing hyphens; format check only |
 | Phone | 10–15 digits; optional leading `+`, spaces, parentheses and hyphens; up to 30 total characters; format check, not number verification |
 | Age | Whole number from 16 to 100 |
 | Event | One of the three configured event IDs |
@@ -92,18 +86,20 @@ These are demonstration business rules. Inputs are trimmed on both the client an
 npm test
 ```
 
-Tests use Node's built-in test runner and actual HTTP requests against ephemeral local servers; there are no test-only dependencies. They cover valid and missing submissions, invalid email/phone/name/age, forged event/mode/terms, Unicode names, value preservation, HTML escaping, duplicate parameters, count changes, demo-data privacy, reset with a new app instance, confirmation expiry, routes and body-size limits. Direct requests do not execute the browser script, so they explicitly check bypass resistance. Browser layout and interaction checks must be performed separately; test execution output is the source of truth for pass/fail results.
+Tests use Node's built-in test runner and actual HTTP requests against ephemeral local servers; there are no test-only dependencies. The suite preserves the original 20 tests and adds regression coverage for malformed email parts, duplicate parameters across all seven fields, precise value preservation, malformed route encoding, unsupported request bodies, excessive parameters, page links, the favicon, keyboard table access, and confirmation refreshes. Direct requests do not execute browser JavaScript and check that server validation cannot be bypassed.
 
 ## Verification performed — December 2, 2026
 
-- `npm install`: installed 73 packages; npm reported 0 vulnerabilities at installation time.
-- Final `npm test`: **20 passed, 0 failed, 0 skipped**.
+- Automated suite: **26 passed, 0 failed, 0 skipped** after the validation and accessibility refinements.
 - Browser interaction: empty submission displayed seven errors and focused Full name; a short phone number blocked submission; corrected details reached the confirmation page and increased the count to 1.
 - Browser navigation: form, confirmation and demo participants pages worked; the demo table remained separate from the submitted guest.
 - Actual server stop/start: count changed from 1 to 0 and the previous confirmation displayed “Confirmation unavailable.” The automated tests also verify storage isolation with a fresh app instance.
-- Desktop (approximately 1265 × 712), tablet (768 × 1024) and mobile (390 × 844) layouts were visually inspected. The mobile form appears before event cards. The participants table has internal horizontal scrolling; the measured page did not overflow horizontally at tablet/mobile sizes.
+- Desktop (1440 × 900), laptop (1024 × 768), tablet (768 × 1024) and mobile (390 × 844 and 320 × 740) layouts were visually checked. Below 381px, phone/age fields, participation choices and statistic cards stack vertically. The refined 320px form and participants page both measured 305px of content inside a 305px document viewport (the remaining 15px is the scrollbar), with no horizontal page overflow.
+- The participants table was focused with keyboard input and scrolled with the right arrow key. Its internal scroll offset increased to 40px while the surrounding page stayed within the viewport.
 - Inline validation, field error focus styling and participation selection were checked in the browser. No browser warning/error logs were reported during the checked interaction session.
 - Bypassing client validation was tested through direct HTTP submissions, without executing any browser JavaScript; invalid requests returned HTTP 422 and did not increase the count.
+- All declared stylesheet, favicon and page links returned 200 in HTTP tests. Intentional unknown routes and expired confirmations returned 404. Browser logs had no unexpected warnings or errors during the successful interaction checks; the deliberate missing-page check was performed separately.
+- The local preview server was stopped after testing. Package dependencies and the lockfile were unchanged.
 
 ## Official Task 2 mapping
 
@@ -115,4 +111,18 @@ Tests use Node's built-in test runner and actual HTTP requests against ephemeral
 | Temporary server storage | Private in-memory `registrations` array, reset on restart |
 | Inline styling | Small inline styles in form and participants templates, alongside reusable external CSS |
 
-No React, external database, Tasks 3–5, Git commits or pushes are needed.
+## Endpoint behavior
+
+| Request | Result |
+| --- | --- |
+| `GET /` | 200; registration form and live count |
+| `POST /register` with valid URL-encoded data | 303; redirect to the saved confirmation |
+| `POST /register` with invalid, missing, forged or duplicate data | 422; preserved form and field-specific errors |
+| `GET /success/:id` | 200 for a stored registration; 404 for an unknown or expired confirmation |
+| `GET /participants` | 200; five fictional participants and the live count |
+| `GET /css/styles.css`, `GET /favicon.svg` | 200; local static assets |
+| Unknown routes or missing static assets | 404; return-to-form link |
+| Malformed route encoding | 400; safe error page |
+| URL-encoded body over 10 KB or over 20 parameters | 413; safe error page |
+
+The form endpoint accepts URL-encoded fields. Unsupported bodies, including JSON, have no parsed form fields and return 422 without storing a registration. Email checking verifies format only; it does not verify ownership or deliverability and does not support quoted or internationalized mailbox syntax.

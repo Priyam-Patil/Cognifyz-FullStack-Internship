@@ -7,3 +7,6 @@ coverage/
 test-results/
 .DS_Store
 Thumbs.db
+.local/
+*.tmp
+*.bak

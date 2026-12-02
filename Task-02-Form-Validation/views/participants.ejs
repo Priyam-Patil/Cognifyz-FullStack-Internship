@@ -1,71 +1,72 @@
-<%- include('partials/header', { title: 'Participants' }) %><main id="main" class="container participants-page">
+<%- include('partials/header', { title: 'Participants' }) %>
+<main id="main" class="container participants-page">
   <div class="page-heading">
-<span class="eyebrow">MEET THE COMMUNITY</span>
-<h1>Good company.<br>Great possibilities<span class="blue">.</span>
-</h1>
-<p>A preview of the people you could meet along the way.</p>
-</div>
+    <span class="eyebrow">MEET THE COMMUNITY</span>
+    <h1>Good company.<br>Great possibilities<span class="blue">.</span>
+    </h1>
+    <p>A preview of the people you could meet along the way.</p>
+  </div>
   <div class="stats-grid">
-<div class="stat-card">
-<span>Successful registrations</span>
-<strong><%= totalRegistrations %></strong>
-<small>Since this server started</small>
-</div>
-<div class="stat-card">
-<span>Events to explore</span>
-<strong>03</strong>
-<small>Learn, connect and create</small>
-</div>
-<div class="stat-card">
-<span>Ways to participate</span>
-<strong>02</strong>
-<small>In person or online</small>
-</div>
-</div>
+    <div class="stat-card">
+      <span>Successful registrations</span>
+      <strong><%= totalRegistrations %></strong>
+      <small>Since this server started</small>
+    </div>
+    <div class="stat-card">
+      <span>Events to explore</span>
+      <strong>03</strong>
+      <small>Learn, connect and create</small>
+    </div>
+    <div class="stat-card">
+      <span>Ways to participate</span>
+      <strong>02</strong>
+      <small>In person or online</small>
+    </div>
+  </div>
   <section class="participants-card">
-<div class="table-heading">
-<div>
-<h2>Registered participants</h2>
-<p>Fictional sample data only. Submitted details are never shown here.</p>
-</div>
-<span class="pill" style="white-space: nowrap;">DEMO DATA</span>
-</div>
-<div class="table-scroll">
-<table>
-<caption class="sr-only">Five fictional participants for demonstration; not actual registrations.</caption>
-<thead>
-<tr>
-<th scope="col">Participant</th>
-<th scope="col">Event</th>
-<th scope="col">Participation</th>
-</tr>
-</thead>
-<tbody>
-<% participants.forEach(person => { %><tr>
-<td>
-<span class="person">
-<span class="avatar" aria-hidden="true"><%= person.initials %></span>
-<strong><%= person.name %></strong>
-</span>
-</td>
-<td><%= person.event %></td>
-<td>
-<span class="mode-badge"><%= person.mode %></span>
-</td>
-</tr>
-<% }) %></tbody>
-</table>
-</div>
-<div class="table-footer">5 fictional participants · Separate from the live registration count</div>
-</section>
+    <div class="table-heading">
+      <div>
+        <h2>Registered participants</h2>
+        <p>Fictional sample data only. Submitted details are never shown here.</p>
+      </div>
+      <span class="pill" style="white-space: nowrap;">DEMO DATA</span>
+    </div>
+    <div class="table-scroll" role="region" aria-label="Demo participants table; scroll horizontally on small screens" tabindex="0">
+      <table>
+        <caption class="sr-only">Five fictional participants for demonstration; not actual registrations.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Participant</th>
+            <th scope="col">Event</th>
+            <th scope="col">Participation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% participants.forEach(person => { %><tr>
+              <td>
+                <span class="person">
+                  <span class="avatar" aria-hidden="true"><%= person.initials %></span>
+                  <strong><%= person.name %></strong>
+                </span>
+              </td>
+              <td><%= person.event %></td>
+              <td>
+                <span class="mode-badge"><%= person.mode %></span>
+              </td>
+            </tr>
+        <% }) %></tbody>
+      </table>
+    </div>
+    <div class="table-footer">5 fictional participants · Separate from the live registration count</div>
+  </section>
   <div class="storage-note wide">
-<span aria-hidden="true">ⓘ</span>
-<p>
-<strong>Temporary by design</strong>The successful registration count resets to zero whenever the server restarts. These five sample participants stay the same.</p>
-</div>
+    <span aria-hidden="true">ⓘ</span>
+    <p>
+      <strong>Temporary by design</strong>The successful registration count resets to zero whenever the server restarts. These five sample participants stay the same.</p>
+  </div>
   <div class="page-cta">
-<p>There’s a spot with your name on it.</p>
-<a class="button primary" href="/">Register for an event</a>
-</div>
+    <p>There’s a spot with your name on it.</p>
+    <a class="button primary" href="/">Register for an event</a>
+  </div>
 </main>
 <%- include('partials/footer') %>

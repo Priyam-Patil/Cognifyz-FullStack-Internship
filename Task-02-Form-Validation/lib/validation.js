@@ -5,6 +5,19 @@ const events = [
 ];
 const modes = ['in-person', 'online'];
 
+function isValidEmail(email) {
+  if (email.length > 254) return false;
+  const parts = email.split('@');
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  if (!local || local.length > 64 || !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false;
+  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+  const labels = domain.split('.');
+  return labels.length >= 2 && labels.every(label =>
+    label.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
+  );
+}
+
 // Accept only individual strings. Arrays/objects from crafted requests are invalid.
 function validateRegistration(input = {}) {
   const values = {};
@@ -15,7 +28,7 @@ function validateRegistration(input = {}) {
   if (values.fullName.length < 2 || values.fullName.length > 80 || !/^[\p{L}\p{M} .'-]+$/u.test(values.fullName) || !/\p{L}/u.test(values.fullName)) {
     errors.fullName = 'Enter a name of 2–80 characters using letters, spaces, apostrophes, periods or hyphens.';
   }
-  if (values.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = 'Enter a valid email address, such as alex@example.com.';
+  if (!isValidEmail(values.email)) errors.email = 'Enter a valid email address, such as alex@example.com.';
   if (!/^\+?[\d ()-]+$/.test(values.phone) || !/^\d{10,15}$/.test(values.phone.replace(/\D/g, '')) || values.phone.length > 30) errors.phone = 'Enter a phone number with 10–15 digits. A leading +, spaces, parentheses and hyphens are allowed.';
   if (!/^\d{1,3}$/.test(values.age) || Number(values.age) < 16 || Number(values.age) > 100) errors.age = 'Enter a whole-number age between 16 and 100.';
   if (!events.some(event => event.id === values.event)) errors.event = 'Choose an event from the list.';
@@ -24,4 +37,4 @@ function validateRegistration(input = {}) {
   return { values, errors, isValid: Object.keys(errors).length === 0 };
 }
 
-module.exports = { events, modes, validateRegistration };
+module.exports = { events, validateRegistration };
